@@ -10,7 +10,7 @@ class PersonalData {
   final String facebook = "https://www.facebook.com/s4k1ll";
   final String contact = "tel:+8801602167548";
   final String cv =
-      "https://drive.google.com/file/d/1mabtyAyCIuoMu6okQu6PJVe0VQxdPy-Z/view?usp=drive_link";
+      "https://drive.google.com/file/d/1RVh927Z30PWX7Ndp5qQe4mHK_MEFecjz/view?usp=sharing";
 
   final skills = const [
     // Core Stack First

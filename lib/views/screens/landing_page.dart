@@ -213,7 +213,7 @@ class _LandingPageState extends State<LandingPage>
               colors: [Colors.greenAccent, Colors.green],
             ).createShader(bounds),
             child: Text(
-              "Flutter Developer | Problem Solver | Tech Enthusiast",
+              "Software Engineer | Flutter Developer | Problem Solver",
               textAlign: isMobile ? TextAlign.center : TextAlign.start,
               style: TextStyle(
                 fontSize: isMobile
