@@ -110,7 +110,7 @@ class PersonalData {
   final workExperience = const [
     {
       "role": "Mid-Level Flutter Developer (Onsite)",
-      "company": "Join Venture AI (Betopia Group)",
+      "company": "Join Venture AI",
       "duration": "08/2025 - Present",
       "tasks": [
         "Developed and maintained cross-platform mobile apps using Flutter & Dart.",
@@ -230,7 +230,7 @@ class PersonalData {
       "quote":
           "Shakil delivers pixel-perfect Flutter apps with animations that feel truly premium. Communication was smooth and delivery was ahead of schedule.",
       "name": "Team Lead",
-      "role": "Betopia Group",
+      "role": "Join Venture AI",
     },
     {
       "quote":

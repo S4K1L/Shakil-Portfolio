@@ -526,7 +526,7 @@ class _LandingPageState extends State<LandingPage>
                   color: Colors.white,
                 ),
                 TerminalLine(
-                  text: "Role  : Flutter Developer @ Betopia",
+                  text: "Role  : Flutter Developer @ Join Venture AI",
                   color: Colors.white,
                 ),
                 TerminalLine(
