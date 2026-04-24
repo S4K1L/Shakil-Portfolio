@@ -1,56 +1,205 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Shakil Mahmud | Portfolio">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="theme-color" content="#00FF88">
+
+  <!-- Primary SEO -->
+  <title>Shakil Mahmud · Flutter Developer & Software Engineer Portfolio</title>
+  <meta name="description" content="Shakil Mahmud — Mid-Level Flutter Developer & Software Engineer from Dhaka, Bangladesh. I build elegant, high-performance Android & iOS apps with Flutter, Dart, Firebase, GetX, REST APIs and AI integrations.">
+  <meta name="keywords" content="Shakil Mahmud, s4k1l, Flutter Developer, Software Engineer, Bangladesh, Dhaka, Mobile App Developer, Dart, GetX, Firebase, Supabase, REST API, Portfolio, Hire Flutter Developer">
+  <meta name="author" content="Shakil Mahmud">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://s4k1l.dev/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shakil Mahmud Portfolio">
+  <meta property="og:title" content="Shakil Mahmud · Flutter Developer & Software Engineer">
+  <meta property="og:description" content="Elegant, high-performance Flutter apps. Cross-platform. AI-powered. Crafted with precision and passion.">
+  <meta property="og:image" content="icons/Icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:url" content="https://s4k1l.dev/">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shakil Mahmud · Flutter Developer & Software Engineer">
+  <meta name="twitter:description" content="Elegant, high-performance Flutter apps. Let's build something memorable.">
+  <meta name="twitter:image" content="icons/Icon-512.png">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Shakil Mahmud | Portfolio">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Shakil Mahmud">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>Shakil Mahmud | Portfolio</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Schema.org / Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shakil Mahmud",
+    "alternateName": "s4k1l",
+    "jobTitle": "Mid-Level Flutter Developer & Software Engineer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Join Venture AI (Betopia Group)"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dhaka",
+      "addressCountry": "Bangladesh"
+    },
+    "url": "https://s4k1l.dev/",
+    "email": "mailto:codewithshakil@gmail.com",
+    "sameAs": [
+      "https://github.com/S4K1L",
+      "https://www.linkedin.com/in/s4k1l/",
+      "https://www.facebook.com/s4k1ll"
+    ],
+    "knowsAbout": [
+      "Flutter", "Dart", "GetX", "Firebase", "Supabase",
+      "REST API", "Node.js", "Django", "Python", "C", "C++",
+      "Mobile App Development", "UI/UX", "AI Integration"
+    ]
+  }
+  </script>
 
   <!-- Lottie Player -->
   <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" defer></script>
 
   <!-- Loader Styles -->
   <style>
+    :root {
+      --neon: #00FF88;
+      --bg: #03060A;
+    }
     html, body {
       height: 100%;
       margin: 0;
-      background-color: #000000;
+      background-color: var(--bg);
+      color: #fff;
+      font-family: 'Orbitron', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
     }
 
+    /* Full-screen boot loader */
     #flutter-loader {
       position: fixed;
       inset: 0;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      background-color: #000000;
+      background: radial-gradient(ellipse at center, #00140C 0%, #03060A 60%, #000 100%);
       z-index: 9999;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.5s ease;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    /* Scanlines */
+    #flutter-loader::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 255, 136, 0.025) 0px,
+          rgba(0, 255, 136, 0.025) 1px,
+          transparent 1px,
+          transparent 3px
+        );
     }
 
     .loader-container {
-      width: 150px;
-      height: 150px;
+      width: 160px;
+      height: 160px;
+      filter: drop-shadow(0 0 18px rgba(0,255,136,0.55));
+    }
+
+    .boot-title {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--neon);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+      animation: flicker 2.6s infinite;
+    }
+
+    .boot-log {
+      margin-top: 22px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      width: min(520px, 86vw);
+      line-height: 1.8;
+      letter-spacing: 0.4px;
+    }
+
+    .boot-log .ok { color: var(--neon); }
+    .boot-log .line { opacity: 0; animation: line-in .35s forwards; }
+    .boot-log .line:nth-child(1) { animation-delay: 0.15s; }
+    .boot-log .line:nth-child(2) { animation-delay: 0.45s; }
+    .boot-log .line:nth-child(3) { animation-delay: 0.8s; }
+    .boot-log .line:nth-child(4) { animation-delay: 1.15s; }
+    .boot-log .line:nth-child(5) { animation-delay: 1.5s; }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; text-shadow: 0 0 8px rgba(0,255,136,0.8); }
+      45% { opacity: 0.4; text-shadow: none; }
+      46% { opacity: 1; }
+    }
+
+    @keyframes line-in {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .progress {
+      margin-top: 14px;
+      width: min(520px, 86vw);
+      height: 3px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 35%;
+      background: linear-gradient(90deg, transparent, var(--neon), transparent);
+      box-shadow: 0 0 12px var(--neon);
+      animation: sweep 1.4s infinite;
+    }
+    @keyframes sweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(400%); }
     }
   </style>
 </head>
 
 <body>
-  <!-- Instant Loader -->
-  <div id="flutter-loader">
+  <!-- Boot Loader -->
+  <div id="flutter-loader" role="status" aria-label="Loading Shakil Mahmud Portfolio">
     <div class="loader-container">
       <lottie-player
         src="icons/robot.json"
@@ -60,9 +209,18 @@
         autoplay>
       </lottie-player>
     </div>
+    <div class="boot-title">BOOTING s4k1l OS</div>
+    <div class="boot-log">
+      <div class="line">&gt; <span class="ok">[OK]</span> Mounting /portfolio</div>
+      <div class="line">&gt; <span class="ok">[OK]</span> Loading Flutter engine</div>
+      <div class="line">&gt; <span class="ok">[OK]</span> Warming up shader pipeline</div>
+      <div class="line">&gt; <span class="ok">[OK]</span> Spawning neon particles</div>
+      <div class="line">&gt; Initializing UI ...</div>
+    </div>
+    <div class="progress"></div>
   </div>
 
-  <!-- Flutter Bootstrap (IMPORTANT: defer, not async) -->
+  <!-- Flutter Bootstrap -->
   <script src="flutter_bootstrap.js" defer></script>
 
   <!-- Remove loader when Flutter renders first frame -->
@@ -71,8 +229,9 @@
       const loader = document.getElementById('flutter-loader');
       if (loader) {
         loader.style.opacity = '0';
-        setTimeout(() => loader.remove(), 400);
+        setTimeout(() => loader.remove(), 500);
       }
+      document.body.style.overflow = '';
     });
   </script>
 </body>

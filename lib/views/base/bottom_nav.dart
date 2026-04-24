@@ -11,72 +11,98 @@ class BottomNav extends StatelessWidget {
     required this.onItemTap,
   });
 
-  final items = const ["Home", "Projects", "About Me", "Hire Me"];
+  static const items = [
+    _NavItem(icon: Icons.terminal_rounded, label: "Home"),
+    _NavItem(icon: Icons.dashboard_customize_rounded, label: "Projects"),
+    _NavItem(icon: Icons.person_outline_rounded, label: "About"),
+    _NavItem(icon: Icons.rocket_launch_rounded, label: "Hire Me"),
+  ];
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 520;
     return Container(
-      height: 90, // slightly taller to fit the Lottie
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.7),
-        border: Border(
-          top: BorderSide(color: Colors.white.withValues(alpha: 0.1), width: 1),
-        ),
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: List.generate(items.length, (index) {
           final isActive = activeIndex == index;
-
-          return GestureDetector(
-            onTap: () => onItemTap(index),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // // ✅ Lottie animation only when active
-                // if (isActive)
-                //   SizedBox(
-                //     height: 30,
-                //     width: 30,
-                //     child: Lottie.asset(
-                //       lottiePath,
-                //       repeat: true,
-                //       animate: true,
-                //     ),
-                //   )
-                // else
-                //   const SizedBox(height: 30),
-
-                GlitchText(
-                  text: items[index],
-                  textStyle: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: isActive ? Colors.greenAccent : Colors.white70,
-                  ),
-                  randomLetterSwitch: true,
-                  glitchUpDown: true,
-                  glitchChance: isActive ? 0.7 : 0.35,
-                  glitchSpeed: Duration(milliseconds: isActive ? 250 : 400),
-                  glitchIntensity: isActive ? 2 : 1,
-                ),
-                const SizedBox(height: 4),
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 1000),
-                  height: 3,
-                  width: isActive ? 30 : 0,
+          final item = items[index];
+          return Expanded(
+            child: MouseRegion(
+              cursor: SystemMouseCursors.click,
+              child: GestureDetector(
+                onTap: () => onItemTap(index),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 280),
+                  margin: const EdgeInsets.symmetric(vertical: 8),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Colors.greenAccent, Colors.green],
+                    borderRadius: BorderRadius.circular(12),
+                    color: isActive
+                        ? Colors.greenAccent.withValues(alpha: 0.08)
+                        : Colors.transparent,
+                    border: Border.all(
+                      color: isActive
+                          ? Colors.greenAccent.withValues(alpha: 0.6)
+                          : Colors.transparent,
                     ),
-                    borderRadius: BorderRadius.circular(2),
+                    boxShadow: isActive
+                        ? [
+                            BoxShadow(
+                              color: Colors.greenAccent.withValues(alpha: 0.25),
+                              blurRadius: 14,
+                              spreadRadius: 1,
+                            )
+                          ]
+                        : [],
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          item.icon,
+                          size: isMobile ? 18 : 16,
+                          color: isActive
+                              ? Colors.greenAccent
+                              : Colors.white70,
+                        ),
+                        if (!isMobile) const SizedBox(width: 8),
+                        if (!isMobile)
+                          Flexible(
+                            child: GlitchText(
+                              text: item.label,
+                              textStyle: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                color: isActive
+                                    ? Colors.greenAccent
+                                    : Colors.white70,
+                              ),
+                              randomLetterSwitch: true,
+                              glitchUpDown: true,
+                              glitchChance: isActive ? 0.65 : 0.25,
+                              glitchSpeed: Duration(
+                                  milliseconds: isActive ? 250 : 400),
+                              glitchIntensity: isActive ? 2 : 1,
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
-              ],
+              ),
             ),
           );
         }),
       ),
     );
   }
+}
+
+class _NavItem {
+  final IconData icon;
+  final String label;
+  const _NavItem({required this.icon, required this.label});
 }

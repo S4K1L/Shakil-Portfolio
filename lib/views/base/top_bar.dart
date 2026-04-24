@@ -6,55 +6,84 @@ class TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = [
-      Colors.redAccent.withValues(alpha: 0.9),
-      Colors.amberAccent.withValues(alpha: 0.9),
-      Colors.greenAccent.withValues(alpha: 0.9),
-    ];
+    final isMobile = MediaQuery.of(context).size.width < 760;
 
     return Container(
-      height: 40,
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      height: 44,
+      padding: const EdgeInsets.symmetric(horizontal: 18),
       decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.35),
         border: Border(
-          bottom:
-              BorderSide(color: Colors.white.withValues(alpha: 0.1), width: 1),
+          bottom: BorderSide(
+              color: Colors.white.withValues(alpha: 0.08), width: 1),
         ),
       ),
       child: Row(
         children: [
+          // macOS-style window dots
           Row(
-            children: List.generate(
-              3,
-              (i) => Container(
-                margin: const EdgeInsets.symmetric(horizontal: 3),
-                width: 10,
-                height: 10,
-                decoration: BoxDecoration(
-                  color: colors[i],
-                  shape: BoxShape.circle,
+            children: [
+              _dot(const Color(0xFFFF5F56)),
+              const SizedBox(width: 6),
+              _dot(const Color(0xFFFFBD2E)),
+              const SizedBox(width: 6),
+              _dot(const Color(0xFF27C93F)),
+            ],
+          ),
+          const SizedBox(width: 18),
+          Row(
+            children: [
+              const Icon(Icons.terminal_rounded,
+                  size: 14, color: Colors.greenAccent),
+              const SizedBox(width: 6),
+              Text(
+                isMobile ? "shakil@os" : "shakil@os ~ / portfolio",
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontFamily: "monospace",
+                  color: Colors.white70,
                 ),
               ),
-            ),
-          ),
-          const SizedBox(width: 20),
-          const Text(
-            "SHAKIL MAHMUD",
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: Colors.green,
-            ),
+            ],
           ),
           const Spacer(),
-
-          // 🪄 Tap this to open animation selector
+          if (!isMobile) ...[
+            Container(
+              width: 6,
+              height: 6,
+              decoration: const BoxDecoration(
+                color: Colors.greenAccent,
+                shape: BoxShape.circle,
+              ),
+            ),
+            const SizedBox(width: 6),
+            const Text(
+              "LIVE",
+              style: TextStyle(
+                color: Colors.greenAccent,
+                fontSize: 10,
+                letterSpacing: 2,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(width: 14),
+          ],
           Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Image.asset("assets/images/bd.png"),
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Image.asset(
+              "assets/images/bd.png",
+              height: 18,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            ),
           ),
         ],
       ),
     );
   }
+
+  Widget _dot(Color c) => Container(
+        width: 10,
+        height: 10,
+        decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+      );
 }
