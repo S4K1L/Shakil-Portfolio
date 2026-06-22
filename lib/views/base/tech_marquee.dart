@@ -13,7 +13,7 @@ class TechMarquee extends StatefulWidget {
   const TechMarquee({
     super.key,
     required this.items,
-    this.speed = 22,
+    this.speed = 14,
     this.reverse = false,
   });
 

@@ -319,7 +319,7 @@ class _LandingPageState extends State<LandingPage>
                     border: Border.all(
                         color: Colors.greenAccent.withValues(alpha: 0.25)),
                   ),
-                  child: TechMarquee(items: data.techStack),
+                  child: TechMarquee(items: data.techStack, speed: 18),
                 ),
               ),
               const SizedBox(height: 24),

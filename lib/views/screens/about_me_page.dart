@@ -112,7 +112,11 @@ class _AboutMePageState extends State<AboutMePage> {
                   border: Border.all(
                       color: Colors.greenAccent.withValues(alpha: 0.25)),
                 ),
-                child: TechMarquee(items: data.techStack, reverse: true),
+                child: TechMarquee(
+                  items: data.techStack,
+                  reverse: true,
+                  speed: 12,
+                ),
               ),
 
               const SizedBox(height: 48),
