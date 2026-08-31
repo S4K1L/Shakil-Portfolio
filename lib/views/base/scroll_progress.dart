@@ -1,61 +1,54 @@
-// lib/views/base/scroll_progress.dart
-// Slim neon progress bar at the top that tracks PageController progress.
-
 import 'package:flutter/material.dart';
 
-class ScrollProgressBar extends StatelessWidget {
-  final PageController controller;
-  final int pageCount;
-  final Color color;
+import '../../utils/theme/theme.dart';
 
+/// Hairline progress rule tracking [PageController] position.
+class ScrollProgressBar extends StatelessWidget {
   const ScrollProgressBar({
     super.key,
     required this.controller,
     required this.pageCount,
-    this.color = const Color(0xFF00FF88),
   });
+
+  final PageController controller;
+  final int pageCount;
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: controller,
-      builder: (context, child) {
-        double progress = 0;
-        if (controller.hasClients &&
-            controller.position.haveDimensions &&
-            pageCount > 1) {
-          final page = controller.page ?? 0;
-          progress = (page / (pageCount - 1)).clamp(0.0, 1.0);
-        }
-        return SizedBox(
-          height: 3,
-          child: Stack(
-            children: [
-              Container(
-                color: Colors.white.withValues(alpha: 0.04),
-              ),
-              FractionallySizedBox(
-                widthFactor: progress,
-                child: Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: [
-                      color.withValues(alpha: 0.7),
-                      color,
-                      Colors.white,
-                    ]),
-                    boxShadow: [
-                      BoxShadow(
-                        color: color.withValues(alpha: 0.6),
-                        blurRadius: 8,
-                      ),
-                    ],
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: controller,
+        builder: (_, __) {
+          var progress = 0.0;
+          if (controller.hasClients &&
+              controller.position.haveDimensions &&
+              pageCount > 1) {
+            progress = ((controller.page ?? 0) / (pageCount - 1))
+                .clamp(0.0, 1.0);
+          }
+          return SizedBox(
+            height: 2,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                const ColoredBox(color: AppColors.line),
+                FractionallySizedBox(
+                  alignment: Alignment.centerLeft,
+                  widthFactor: progress,
+                  child: const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: Grads.brand,
+                      boxShadow: [
+                        BoxShadow(color: Color(0x8022E7C8), blurRadius: 8),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        );
-      },
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

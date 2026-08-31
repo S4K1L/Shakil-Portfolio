@@ -1,67 +1,89 @@
-// lib/views/base/section_header.dart
 import 'package:flutter/material.dart';
-import 'glitch_text.dart';
 
+import '../../utils/theme/theme.dart';
+import '../../utils/theme/tokens.dart';
+import '../../utils/theme/typography.dart';
+
+/// Section heading: an indexed mono eyebrow above a solid display title.
+///
+/// The title is deliberately *not* gradient-filled. Previously every heading,
+/// name, stat and avatar carried the same indigo→mint gradient, which flattened
+/// the hierarchy — when everything is emphasised, nothing is. Here the accent
+/// lands on one word via [highlight], and the gradient is spent elsewhere.
 class SectionHeader extends StatelessWidget {
-  final String eyebrow;
-  final String title;
-  final String? subtitle;
-
   const SectionHeader({
     super.key,
+    required this.index,
     required this.eyebrow,
     required this.title,
+    this.highlight,
     this.subtitle,
+    this.accent = AppColors.accent,
   });
+
+  /// Section number, rendered as a zero-padded mono index (`01`, `02`, …).
+  final int index;
+
+  final String eyebrow;
+  final String title;
+
+  /// Trailing fragment of the heading, coloured with [accent].
+  final String? highlight;
+
+  final String? subtitle;
+  final Color accent;
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < 700;
+    final compact = Breaks.isCompact(context);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 30,
-              height: 2,
-              color: Colors.greenAccent,
+            Text(
+              index.toString().padLeft(2, '0'),
+              style: AppType.mono(
+                size: 11,
+                color: accent,
+                weight: FontWeight.w700,
+              ),
             ),
-            const SizedBox(width: 10),
+            Container(
+              width: 28,
+              height: Lines.hair,
+              margin: const EdgeInsets.symmetric(horizontal: Space.md),
+              color: AppColors.lineHi,
+            ),
             Text(
               eyebrow.toUpperCase(),
-              style: TextStyle(
-                color: Colors.greenAccent.shade400,
-                fontSize: 12,
-                letterSpacing: 3,
-                fontWeight: FontWeight.w800,
-              ),
+              style: AppType.label(size: 10, color: AppColors.textLo),
             ),
           ],
         ),
-        const SizedBox(height: 12),
-        GlitchText(
-          text: title,
-          textStyle: TextStyle(
-            fontSize: isMobile ? 28 : 42,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+        const SizedBox(height: Space.lg),
+        RichText(
+          text: TextSpan(
+            style: AppType.display(size: compact ? 30 : 46),
+            children: [
+              TextSpan(text: title),
+              if (highlight != null)
+                TextSpan(
+                  text: ' $highlight',
+                  style: TextStyle(color: accent),
+                ),
+            ],
           ),
-          randomLetterSwitch: true,
-          glitchUpDown: true,
         ),
         if (subtitle != null) ...[
-          const SizedBox(height: 10),
+          const SizedBox(height: Space.md),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
+            constraints: const BoxConstraints(maxWidth: 620),
             child: Text(
               subtitle!,
-              style: TextStyle(
-                color: Colors.white70,
-                fontSize: isMobile ? 13 : 15,
-                height: 1.55,
-              ),
+              style: AppType.body(size: compact ? 13.5 : 15),
             ),
           ),
         ],

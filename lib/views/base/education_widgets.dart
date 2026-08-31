@@ -1,80 +1,80 @@
 import 'package:flutter/material.dart';
 
+import '../../utils/theme/theme.dart';
+import '../../utils/theme/tokens.dart';
+import '../../utils/theme/typography.dart';
+import 'hud_panel.dart';
+
 class EducationSection extends StatelessWidget {
-  final List<Map<String, String>> education;
   const EducationSection({super.key, required this.education});
+
+  final List<Map<String, String>> education;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    final compact = Breaks.isCompact(context);
+
+    return Column(
       children: [
-        Column(
-          children: [
-            Container(
-              width: 12,
-              height: 12,
-              decoration: const BoxDecoration(
-                color: Colors.green,
-                shape: BoxShape.circle,
+        for (final edu in education)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Space.md),
+            child: HudPanel(
+              interactive: true,
+              lift: 3,
+              padding: const EdgeInsets.all(Space.xl),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(
+                    Icons.school_outlined,
+                    size: 20,
+                    color: AppColors.accentDim,
+                  ),
+                  const SizedBox(width: Space.lg),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          edu['degree']!,
+                          style: AppType.display(
+                            size: 19,
+                            weight: FontWeight.w600,
+                            tracking: -0.3,
+                            height: 1.25,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(edu['institute']!, style: AppType.body(size: 13.5)),
+                        if (compact) ...[
+                          const SizedBox(height: Space.sm),
+                          _GradChip(text: edu['grad']!),
+                        ],
+                      ],
+                    ),
+                  ),
+                  if (!compact) ...[
+                    const SizedBox(width: Space.md),
+                    _GradChip(text: edu['grad']!),
+                  ],
+                ],
               ),
             ),
-            Container(
-              width: 2,
-              height: 120,
-              color: Colors.green.withValues(alpha: 0.5),
-            ),
-          ],
-        ),
-        const SizedBox(width: 20),
-        Expanded(
-          child: Column(
-            children: education.map((edu) {
-              return Container(
-                width: double.infinity,
-                margin: const EdgeInsets.symmetric(vertical: 8),
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.5),
-                  border: Border.all(color: Colors.greenAccent, width: 1),
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.green.withValues(alpha: 0.2),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      edu['degree']!,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.green.withValues(alpha: 0.95),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      edu['institute']!,
-                      style:
-                          const TextStyle(color: Colors.white70, fontSize: 15),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      edu['grad']!,
-                      style:
-                          const TextStyle(color: Colors.white54, fontSize: 14),
-                    ),
-                  ],
-                ),
-              );
-            }).toList(),
           ),
-        ),
       ],
     );
   }
+}
+
+class _GradChip extends StatelessWidget {
+  const _GradChip({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(
+        text.replaceFirst('Expected Graduation: ', '').toUpperCase(),
+        style: AppType.label(size: 9, color: AppColors.signal),
+      );
 }

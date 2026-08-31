@@ -1,62 +1,72 @@
-// lib/views/base/floating_social_dock.dart
-// A floating vertical social dock with magnetic hover and tooltip.
-
 import 'package:flutter/material.dart';
 
+import '../../utils/theme/theme.dart';
+import '../../utils/theme/tokens.dart';
+
 class SocialItem {
-  final IconData icon;
-  final String label;
-  final String url;
-  final Color color;
   const SocialItem({
     required this.icon,
     required this.label,
     required this.url,
-    this.color = const Color(0xFF00FF88),
   });
+
+  final IconData icon;
+  final String label;
+  final String url;
 }
 
+/// Vertical dock rail, desktop only. The connecting spine is a single
+/// hairline so the icons read as stops on a track rather than loose buttons.
 class FloatingSocialDock extends StatelessWidget {
-  final List<SocialItem> items;
-  final void Function(String url) onTap;
-
   const FloatingSocialDock({
     super.key,
     required this.items,
     required this.onTap,
   });
 
+  final List<SocialItem> items;
+  final void Function(String url) onTap;
+
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: 2,
-          height: 40,
-          color: Colors.white.withValues(alpha: 0.2),
-        ),
-        const SizedBox(height: 8),
-        for (final it in items)
+        const _Spine(),
+        for (final item in items)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: _DockIcon(item: it, onTap: () => onTap(it.url)),
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: _DockIcon(item: item, onTap: () => onTap(item.url)),
           ),
-        const SizedBox(height: 8),
-        Container(
-          width: 2,
-          height: 40,
-          color: Colors.white.withValues(alpha: 0.2),
-        ),
+        const _Spine(),
       ],
     );
   }
 }
 
+class _Spine extends StatelessWidget {
+  const _Spine();
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: Lines.hair,
+        height: 36,
+        margin: const EdgeInsets.symmetric(vertical: Space.sm),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0x00FFFFFF), AppColors.lineHi],
+          ),
+        ),
+      );
+}
+
 class _DockIcon extends StatefulWidget {
+  const _DockIcon({required this.item, required this.onTap});
+
   final SocialItem item;
   final VoidCallback onTap;
-  const _DockIcon({required this.item, required this.onTap});
 
   @override
   State<_DockIcon> createState() => _DockIconState();
@@ -77,31 +87,21 @@ class _DockIconState extends State<_DockIcon> {
           message: widget.item.label,
           preferBelow: false,
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOut,
-            transform: Matrix4.identity()
-              ..translateByDouble(_hover ? -6.0 : 0.0, 0.0, 0, 1),
-            padding: const EdgeInsets.all(10),
+            duration: Motion.fast,
+            curve: Motion.out,
+            transform: Matrix4.translationValues(_hover ? 5 : 0, 0, 0),
+            padding: const EdgeInsets.all(9),
             decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.5),
-              borderRadius: BorderRadius.circular(10),
+              color: _hover ? AppColors.raised : Colors.transparent,
+              borderRadius: Radii.controlAll,
               border: Border.all(
-                color: widget.item.color
-                    .withValues(alpha: _hover ? 0.95 : 0.35),
-                width: 1,
+                color: _hover ? AppColors.lineAccent : Colors.transparent,
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: widget.item.color
-                      .withValues(alpha: _hover ? 0.5 : 0.12),
-                  blurRadius: _hover ? 18 : 8,
-                ),
-              ],
             ),
             child: Icon(
               widget.item.icon,
-              color: _hover ? widget.item.color : Colors.white70,
-              size: 18,
+              size: 17,
+              color: _hover ? AppColors.accentDim : AppColors.textLo,
             ),
           ),
         ),

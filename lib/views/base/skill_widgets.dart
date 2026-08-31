@@ -1,108 +1,110 @@
 import 'package:flutter/material.dart';
 
-class SkillsSection extends StatelessWidget {
-  final List<Map<String, String>> skills;
+import '../../utils/theme/theme.dart';
+import '../../utils/theme/tokens.dart';
+import '../../utils/theme/typography.dart';
 
+/// Skill grid. Tiles are square, quiet by default, and lift with an accent
+/// hairline on hover — the icon carries the colour, the chrome does not.
+class SkillsSection extends StatelessWidget {
   const SkillsSection({super.key, required this.skills});
+
+  final List<Map<String, String>> skills;
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-
-    int crossAxisCount = 4;
-    if (width > 1400) {
-      crossAxisCount = 10;
-    } else if (width > 1000) {
-      crossAxisCount = 8;
-    } else if (width > 600) {
-      crossAxisCount = 6;
-    }
+    final width = MediaQuery.sizeOf(context).width;
+    final columns = switch (width) {
+      > Breaks.wide => 8,
+      > 1000 => 6,
+      > 600 => 5,
+      _ => 4,
+    };
 
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: skills.length,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: crossAxisCount,
-        crossAxisSpacing: 25,
-        mainAxisSpacing: 25,
+        crossAxisCount: columns,
+        crossAxisSpacing: Space.sm + 2,
+        mainAxisSpacing: Space.sm + 2,
         childAspectRatio: 1,
       ),
-      itemBuilder: (_, index) {
-        return SkillCard(
-          title: skills[index]["name"]!,
-          iconPath: skills[index]["icon"]!,
-        );
-      },
+      itemBuilder: (_, i) => SkillTile(
+        title: skills[i]['name']!,
+        iconPath: skills[i]['icon']!,
+      ),
     );
   }
 }
 
-class SkillCard extends StatefulWidget {
+class SkillTile extends StatefulWidget {
+  const SkillTile({super.key, required this.title, required this.iconPath});
+
   final String title;
   final String iconPath;
 
-  const SkillCard({super.key, required this.title, required this.iconPath});
-
   @override
-  State<SkillCard> createState() => _SkillCardState();
+  State<SkillTile> createState() => _SkillTileState();
 }
 
-class _SkillCardState extends State<SkillCard> {
+class _SkillTileState extends State<SkillTile> {
   bool _hover = false;
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-
-    // --- RESPONSIVE VALUES ---
-    final bool isMobile = width < 450;
-    final bool isTablet = width > 450 && width < 1100;
-
-    final double iconSize = isMobile
-        ? 40
-        : isTablet
-            ? 80
-            : 90;
-    final double padding = isMobile ? 8 : 14;
-
-    // Disable hover on touch devices
-    final bool allowHover = !isMobile;
+    final tiny = MediaQuery.sizeOf(context).width < 450;
+    final decodeWidth =
+        (72 * MediaQuery.devicePixelRatioOf(context)).round();
 
     return MouseRegion(
-      onEnter: (_) {
-        if (allowHover) setState(() => _hover = true);
-      },
-      onExit: (_) {
-        if (allowHover) setState(() => _hover = false);
-      },
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeOut,
+        duration: Motion.fast,
+        curve: Motion.out,
+        transform: Matrix4.translationValues(0, _hover ? -3 : 0, 0),
+        padding: EdgeInsets.all(tiny ? Space.sm : Space.md),
         decoration: BoxDecoration(
-          color: const Color(0xFF121212),
-          borderRadius: BorderRadius.circular(12),
+          color: _hover ? AppColors.raised : AppColors.card,
+          borderRadius: Radii.panelAll,
           border: Border.all(
-            color: _hover ? Colors.greenAccent : Colors.white12,
-            width: 1.2,
+            color: _hover ? AppColors.lineAccent : AppColors.line,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: _hover
-                  ? Colors.greenAccent.withValues(alpha: .35)
-                  : Colors.black54,
-              blurRadius: _hover ? 25 : 8,
-              spreadRadius: _hover ? 2 : 0,
-              offset: const Offset(0, 4),
+        ),
+        child: Column(
+          children: [
+            Expanded(
+              flex: 3,
+              child: AnimatedOpacity(
+                duration: Motion.fast,
+                opacity: _hover ? 1 : 0.72,
+                child: Image.asset(
+                  widget.iconPath,
+                  fit: BoxFit.contain,
+                  cacheWidth: decodeWidth,
+                  filterQuality: FilterQuality.medium,
+                  errorBuilder: (_, __, ___) => const Icon(
+                    Icons.extension_outlined,
+                    color: AppColors.textLo,
+                    size: 26,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: Space.sm),
+            Text(
+              widget.title,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppType.label(
+                size: tiny ? 7.5 : 8.5,
+                color: _hover ? AppColors.textHi : AppColors.textLo,
+              ),
             ),
           ],
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(padding),
-          child: SizedBox(
-            height: iconSize,
-            child: Image.asset(widget.iconPath, fit: BoxFit.contain),
-          ),
         ),
       ),
     );

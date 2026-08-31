@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="theme-color" content="#00FF88">
+  <meta name="theme-color" content="#06070C">
 
   <!-- Primary SEO -->
   <title>Shakil Mahmud · Flutter Developer & Software Engineer Portfolio</title>
@@ -78,22 +78,29 @@
   }
   </script>
 
-  <!-- Loader Styles -->
+
+  <!-- Boot loader styles. Palette and type mirror the Flutter app exactly, so
+       the handover at first frame is invisible. Pure CSS, no external assets,
+       so it paints before anything else downloads. -->
   <style>
     :root {
-      --neon: #00FF88;
-      --bg: #03060A;
+      --bg: #06070C;
+      --panel: #0F121B;
+      --accent: #6D6BFF;
+      --signal: #22E7C8;
+      --text-lo: #5C6478;
+      --line: rgba(255, 255, 255, 0.08);
     }
+
     html, body {
       height: 100%;
       margin: 0;
       background-color: var(--bg);
-      color: #fff;
-      font-family: 'Orbitron', system-ui, -apple-system, sans-serif;
+      color: #EDF0F7;
+      font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
       overflow: hidden;
     }
 
-    /* Full-screen boot loader */
     #flutter-loader {
       position: fixed;
       inset: 0;
@@ -101,159 +108,115 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      background: radial-gradient(ellipse at center, #00140C 0%, #03060A 60%, #000 100%);
-      z-index: 9999;
-      transition: opacity 0.35s ease;
+      gap: 26px;
       padding: 24px;
       box-sizing: border-box;
+      background: var(--bg);
+      z-index: 9999;
+      transition: opacity .3s ease;
     }
 
-    /* Scanlines */
-    #flutter-loader::after {
+    /* Same measured grid the app paints behind its content. */
+    #flutter-loader::before {
       content: "";
       position: absolute;
       inset: 0;
-      pointer-events: none;
-      background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(0, 255, 136, 0.025) 0px,
-          rgba(0, 255, 136, 0.025) 1px,
-          transparent 1px,
-          transparent 3px
-        );
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 44px 44px;
+      opacity: .5;
+      mask-image: radial-gradient(ellipse at center, #000 35%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 78%);
     }
 
-    /* Pure-CSS animated ring logo (no external scripts) */
-    .boot-logo {
+    /* Chamfered monogram — the hero portrait's frame, in miniature. */
+    .mark {
       position: relative;
-      width: 110px;
-      height: 110px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 0 14px rgba(0,255,136,0.55));
+      width: 74px;
+      height: 74px;
+      display: grid;
+      place-items: center;
+      background: var(--panel);
+      clip-path: polygon(
+        14px 0, calc(100% - 14px) 0, 100% 14px,
+        100% calc(100% - 14px), calc(100% - 14px) 100%,
+        14px 100%, 0 calc(100% - 14px), 0 14px
+      );
+      box-shadow: 0 0 60px rgba(109, 107, 255, .28);
     }
-    .boot-logo .ring {
+    .mark::after {
+      content: "";
       position: absolute;
       inset: 0;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      border-top-color: var(--neon);
-      border-right-color: rgba(0,255,136,0.2);
-      animation: spin 1.1s linear infinite;
+      padding: 1.4px;
+      background: linear-gradient(135deg, var(--accent), var(--signal));
+      clip-path: polygon(
+        14px 0, calc(100% - 14px) 0, 100% 14px,
+        100% calc(100% - 14px), calc(100% - 14px) 100%,
+        14px 100%, 0 calc(100% - 14px), 0 14px
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
     }
-    .boot-logo .ring.inner {
-      inset: 14px;
-      border-width: 1.5px;
-      border-top-color: #00E5FF;
-      animation-duration: 1.6s;
-      animation-direction: reverse;
-    }
-    .boot-logo .core {
-      font-family: 'Orbitron', ui-monospace, monospace;
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--neon);
-      letter-spacing: 2px;
-      text-shadow: 0 0 12px rgba(0,255,136,0.7);
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .mark span {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #fff, var(--signal));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .boot-title {
-      margin-top: 18px;
-      font-size: 13px;
-      color: var(--neon);
-      letter-spacing: 6px;
+    .caption {
+      position: relative;
+      font-size: 9.5px;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
-      text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
-      animation: flicker 2.2s infinite;
+      color: var(--text-lo);
     }
 
-    .boot-log {
-      margin-top: 18px;
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 11px;
-      color: rgba(255,255,255,0.55);
-      width: min(520px, 86vw);
-      line-height: 1.7;
-      letter-spacing: 0.4px;
-    }
-
-    .boot-log .ok { color: var(--neon); }
-    .boot-log .line { opacity: 0; animation: line-in .2s forwards; }
-    .boot-log .line:nth-child(1) { animation-delay: 0.02s; }
-    .boot-log .line:nth-child(2) { animation-delay: 0.12s; }
-    .boot-log .line:nth-child(3) { animation-delay: 0.22s; }
-    .boot-log .line:nth-child(4) { animation-delay: 0.32s; }
-    .boot-log .line:nth-child(5) { animation-delay: 0.42s; }
-
-    @keyframes flicker {
-      0%, 100% { opacity: 1; text-shadow: 0 0 8px rgba(0,255,136,0.8); }
-      45% { opacity: 0.45; text-shadow: none; }
-      46% { opacity: 1; }
-    }
-
-    @keyframes line-in {
-      from { opacity: 0; transform: translateY(4px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .progress {
-      margin-top: 12px;
-      width: min(520px, 86vw);
-      height: 3px;
-      background: rgba(255,255,255,0.05);
-      border-radius: 2px;
-      overflow: hidden;
+    .bar {
       position: relative;
+      width: min(280px, 70vw);
+      height: 2px;
+      background: var(--line);
+      overflow: hidden;
     }
-    .progress::before {
+    .bar::before {
       content: "";
       position: absolute;
       inset: 0;
-      width: 35%;
-      background: linear-gradient(90deg, transparent, var(--neon), transparent);
-      box-shadow: 0 0 12px var(--neon);
-      animation: sweep 1.1s infinite;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--signal), transparent);
+      animation: sweep 1.2s cubic-bezier(.4, 0, .2, 1) infinite;
     }
     @keyframes sweep {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(400%); }
+      0%   { transform: translateX(-110%); }
+      100% { transform: translateX(360%); }
     }
 
-    #flutter-loader.hide {
-      opacity: 0;
-      pointer-events: none;
+    #flutter-loader.hide { opacity: 0; pointer-events: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bar::before { animation: none; width: 100%; opacity: .5; }
     }
   </style>
 </head>
 
 <body>
-  <!-- Boot Loader (pure CSS — no external deps for instant paint) -->
-  <div id="flutter-loader" role="status" aria-label="Loading Shakil Mahmud Portfolio">
-    <div class="boot-logo">
-      <div class="ring"></div>
-      <div class="ring inner"></div>
-      <div class="core">S4</div>
-    </div>
-    <div class="boot-title">BOOTING s4k1l OS</div>
-    <div class="boot-log">
-      <div class="line">&gt; <span class="ok">[OK]</span> Mounting /portfolio</div>
-      <div class="line">&gt; <span class="ok">[OK]</span> Loading Flutter engine</div>
-      <div class="line">&gt; <span class="ok">[OK]</span> Warming up shader pipeline</div>
-      <div class="line">&gt; <span class="ok">[OK]</span> Spawning neon particles</div>
-      <div class="line">&gt; Initializing UI ...</div>
-    </div>
-    <div class="progress"></div>
+  <div id="flutter-loader" role="status" aria-label="Loading Shakil Mahmud's portfolio">
+    <div class="mark"><span>S4</span></div>
+    <div class="caption">Shakil Mahmud · Portfolio</div>
+    <div class="bar"></div>
   </div>
 
-  <!-- Flutter Bootstrap (starts ASAP, no defer so download begins immediately) -->
   <script src="flutter_bootstrap.js" async></script>
 
-  <!-- Remove loader as soon as Flutter renders first frame, with a safety fallback -->
   <script>
     (function () {
       var loader = document.getElementById('flutter-loader');
@@ -271,8 +234,7 @@
 
       window.addEventListener('flutter-first-frame', hideLoader);
 
-      // Safety fallback: never let the loader stay visible longer than 8s
-      // (in case `flutter-first-frame` never fires on slow connections).
+      // Safety net: never leave the loader up if first-frame never fires.
       setTimeout(hideLoader, 8000);
     })();
   </script>

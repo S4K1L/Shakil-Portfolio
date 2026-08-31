@@ -1,28 +1,47 @@
-// lib/views/base/testimonial_section.dart
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 
+import '../../utils/theme/theme.dart';
+import '../../utils/theme/tokens.dart';
+import '../../utils/theme/typography.dart';
+import 'hud_panel.dart';
+
+/// Auto-advancing testimonial panel. Pauses on hover so a reader is never
+/// cut off mid-quote, and the progress ticks are clickable.
 class TestimonialSection extends StatefulWidget {
-  final List<Map<String, String>> testimonials;
   const TestimonialSection({super.key, required this.testimonials});
+
+  final List<Map<String, String>> testimonials;
 
   @override
   State<TestimonialSection> createState() => _TestimonialSectionState();
 }
 
 class _TestimonialSectionState extends State<TestimonialSection> {
+  static const _interval = Duration(seconds: 7);
+
   int _index = 0;
   Timer? _timer;
+  bool _paused = false;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(seconds: 6), (_) {
-      if (!mounted) return;
-      setState(() {
-        _index = (_index + 1) % widget.testimonials.length;
-      });
+    _restart();
+  }
+
+  void _restart() {
+    _timer?.cancel();
+    _timer = Timer.periodic(_interval, (_) {
+      if (!mounted || _paused) return;
+      setState(() => _index = (_index + 1) % widget.testimonials.length);
     });
+  }
+
+  void _select(int i) {
+    setState(() => _index = i);
+    _restart();
   }
 
   @override
@@ -33,121 +52,130 @@ class _TestimonialSectionState extends State<TestimonialSection> {
 
   @override
   Widget build(BuildContext context) {
-    final accent = Colors.greenAccent.shade400;
     final t = widget.testimonials[_index];
-    return Container(
-      padding: const EdgeInsets.all(28),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            accent.withValues(alpha: 0.07),
-            Colors.white.withValues(alpha: 0.015),
-          ],
-        ),
-        border: Border.all(color: accent.withValues(alpha: 0.4)),
-        boxShadow: [
-          BoxShadow(
-            color: accent.withValues(alpha: 0.1),
-            blurRadius: 24,
-            spreadRadius: 1,
-          ),
-        ],
-      ),
-      child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 500),
-        transitionBuilder: (child, a) => FadeTransition(
-          opacity: a,
-          child: SlideTransition(
-            position: Tween<Offset>(
-                    begin: const Offset(0.06, 0), end: Offset.zero)
-                .animate(a),
-            child: child,
-          ),
-        ),
+
+    return MouseRegion(
+      onEnter: (_) => _paused = true,
+      onExit: (_) => _paused = false,
+      child: HudPanel(
+        padding: const EdgeInsets.all(Space.xxl - 4),
+        bracketLength: 16,
         child: Column(
-          key: ValueKey(_index),
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Icon(Icons.format_quote_rounded, color: accent, size: 36),
+                Text(
+                  'WHAT PEOPLE SAY',
+                  style: AppType.label(size: 9, color: AppColors.textLo),
+                ),
                 const Spacer(),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: List.generate(
-                    widget.testimonials.length,
-                    (i) => Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 3),
-                      width: i == _index ? 22 : 8,
-                      height: 4,
-                      decoration: BoxDecoration(
+                for (var i = 0; i < widget.testimonials.length; i++)
+                  GestureDetector(
+                    onTap: () => _select(i),
+                    child: MouseRegion(
+                      cursor: SystemMouseCursors.click,
+                      child: AnimatedContainer(
+                        duration: Motion.fast,
+                        margin: const EdgeInsets.only(left: 4),
+                        width: i == _index ? 20 : 8,
+                        height: 3,
                         color: i == _index
-                            ? accent
-                            : Colors.white.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(2),
+                            ? AppColors.signal
+                            : AppColors.lineHi,
                       ),
                     ),
                   ),
-                ),
               ],
             ),
-            const SizedBox(height: 12),
-            Text(
-              "\"${t["quote"]}\"",
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 17,
-                fontStyle: FontStyle.italic,
-                height: 1.55,
-                fontWeight: FontWeight.w500,
+            const SizedBox(height: Space.xl),
+            // AnimatedSwitcher stacks the outgoing and incoming children, so
+            // a plain crossfade paints two different quotes over each other.
+            // These intervals make the swap effectively sequential: the old
+            // quote is gone before the new one starts arriving.
+            AnimatedSwitcher(
+              duration: Motion.base,
+              switchOutCurve: const Interval(0, 0.45, curve: Curves.easeIn),
+              switchInCurve: const Interval(0.55, 1, curve: Curves.easeOut),
+              layoutBuilder: (current, previous) => Stack(
+                alignment: Alignment.topLeft,
+                children: [...previous, if (current != null) current],
               ),
-            ),
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: LinearGradient(colors: [
-                      accent,
-                      accent.withValues(alpha: 0.4),
-                    ]),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    (t["name"] ?? "").substring(0, 1),
-                    style: const TextStyle(
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+              transitionBuilder: (child, a) => FadeTransition(
+                opacity: a,
+                child: SlideTransition(
+                  position: Tween<Offset>(
+                    begin: const Offset(0, 0.06),
+                    end: Offset.zero,
+                  ).animate(a),
+                  child: child,
                 ),
-                const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      t["name"] ?? "",
-                      style: TextStyle(
-                        color: accent,
-                        fontWeight: FontWeight.w700,
+              ),
+              child: Column(
+                key: ValueKey(_index),
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Floor the quote block so the panel doesn't resize as
+                  // testimonials of different lengths rotate through.
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 112),
+                    child: Text(
+                      t['quote']!,
+                      style: AppType.body(
+                        size: 15.5,
+                        color: AppColors.textHi,
+                        height: 1.7,
                       ),
                     ),
-                    Text(
-                      t["role"] ?? "",
-                      style: const TextStyle(
-                        color: Colors.white54,
-                        fontSize: 12,
+                  ),
+                  const SizedBox(height: Space.xl),
+                  Row(
+                    children: [
+                      Container(
+                        width: 32,
+                        height: 32,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: AppColors.raised,
+                          borderRadius: Radii.controlAll,
+                          border: Border.all(color: AppColors.lineAccent),
+                        ),
+                        child: Text(
+                          t['name']!.characters.first,
+                          style: AppType.mono(
+                            size: 12,
+                            color: AppColors.accentDim,
+                            weight: FontWeight.w700,
+                            tracking: 0,
+                          ),
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                      const SizedBox(width: Space.md),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            t['name']!,
+                            style: AppType.body(
+                              size: 13,
+                              color: AppColors.textHi,
+                              weight: FontWeight.w600,
+                              height: 1.3,
+                            ),
+                          ),
+                          Text(
+                            t['role']!.toUpperCase(),
+                            style: AppType.label(
+                              size: 8.5,
+                              color: AppColors.textLo,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ],
         ),

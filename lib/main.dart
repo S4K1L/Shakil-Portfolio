@@ -1,9 +1,9 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:get/get.dart';
-import 'package:s4k1l/utils/theme/theme.dart';
-import 'package:s4k1l/views/screens/landing_page.dart';
+
+import 'utils/theme/theme.dart';
+import 'views/screens/landing_page.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,27 +23,17 @@ class PortfolioApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
+    // Plain MaterialApp: the app has exactly one route, so GetMaterialApp and
+    // the whole `get` dependency were carrying no weight.
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Shakil Mahmud · Flutter Developer & Software Engineer',
+      theme: Themes.dark,
       scrollBehavior: const MaterialScrollBehavior().copyWith(
-        dragDevices: {
-          PointerDeviceKind.mouse,
-          PointerDeviceKind.touch,
-          PointerDeviceKind.stylus,
-          PointerDeviceKind.invertedStylus,
-          PointerDeviceKind.trackpad,
-          PointerDeviceKind.unknown,
-        },
+        dragDevices: PointerDeviceKind.values.toSet(),
         scrollbars: false,
       ),
-      theme: Themes.lightTheme,
-      darkTheme: Themes.darkTheme,
-      themeMode: ThemeMode.dark,
-      initialRoute: '/',
-      getPages: [
-        GetPage(name: '/', page: () => const LandingPage()),
-      ],
+      home: const LandingPage(),
     );
   }
 }

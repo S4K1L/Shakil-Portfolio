@@ -1,108 +1,138 @@
 import 'package:flutter/material.dart';
-import 'glitch_text.dart';
 
+import '../../utils/theme/theme.dart';
+import '../../utils/theme/tokens.dart';
+import '../../utils/theme/typography.dart';
+
+/// Primary navigation.
+///
+/// Indices are shown as mono `01…04` and the active item is marked by a
+/// gradient underscore rather than a filled pill — the fill was the fourth
+/// unrelated element on screen wearing the brand gradient.
 class BottomNav extends StatelessWidget {
-  final int activeIndex;
-  final Function(int) onItemTap;
-
   const BottomNav({
     super.key,
     required this.activeIndex,
     required this.onItemTap,
   });
 
-  static const items = [
-    _NavItem(icon: Icons.terminal_rounded, label: "Home"),
-    _NavItem(icon: Icons.dashboard_customize_rounded, label: "Projects"),
-    _NavItem(icon: Icons.person_outline_rounded, label: "About"),
-    _NavItem(icon: Icons.rocket_launch_rounded, label: "Hire Me"),
+  final int activeIndex;
+  final ValueChanged<int> onItemTap;
+
+  static const _items = <(IconData, String)>[
+    (Icons.terminal_rounded, 'Home'),
+    (Icons.grid_view_rounded, 'Work'),
+    (Icons.person_outline_rounded, 'About'),
+    (Icons.mail_outline_rounded, 'Contact'),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < 520;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+    final compact = MediaQuery.sizeOf(context).width < 560;
+
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 620),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: List.generate(items.length, (index) {
-          final isActive = activeIndex == index;
-          final item = items[index];
-          return Expanded(
-            child: MouseRegion(
-              cursor: SystemMouseCursors.click,
-              child: GestureDetector(
-                onTap: () => onItemTap(index),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 280),
-                  margin: const EdgeInsets.symmetric(vertical: 8),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    color: isActive
-                        ? Colors.greenAccent.withValues(alpha: 0.08)
-                        : Colors.transparent,
-                    border: Border.all(
-                      color: isActive
-                          ? Colors.greenAccent.withValues(alpha: 0.6)
-                          : Colors.transparent,
-                    ),
-                    boxShadow: isActive
-                        ? [
-                            BoxShadow(
-                              color: Colors.greenAccent.withValues(alpha: 0.25),
-                              blurRadius: 14,
-                              spreadRadius: 1,
-                            )
-                          ]
-                        : [],
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          item.icon,
-                          size: isMobile ? 18 : 16,
-                          color: isActive
-                              ? Colors.greenAccent
-                              : Colors.white70,
-                        ),
-                        if (!isMobile) const SizedBox(width: 8),
-                        if (!isMobile)
-                          Flexible(
-                            child: GlitchText(
-                              text: item.label,
-                              textStyle: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold,
-                                color: isActive
-                                    ? Colors.greenAccent
-                                    : Colors.white70,
-                              ),
-                              randomLetterSwitch: true,
-                              glitchUpDown: true,
-                              glitchChance: isActive ? 0.65 : 0.25,
-                              glitchSpeed: Duration(
-                                  milliseconds: isActive ? 250 : 400),
-                              glitchIntensity: isActive ? 2 : 1,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
+        children: [
+          for (var i = 0; i < _items.length; i++)
+            Expanded(
+              child: _NavItem(
+                index: i,
+                icon: _items[i].$1,
+                label: _items[i].$2,
+                active: i == activeIndex,
+                compact: compact,
+                onTap: () => onItemTap(i),
               ),
             ),
-          );
-        }),
+        ],
       ),
     );
   }
 }
 
-class _NavItem {
+class _NavItem extends StatefulWidget {
+  const _NavItem({
+    required this.index,
+    required this.icon,
+    required this.label,
+    required this.active,
+    required this.compact,
+    required this.onTap,
+  });
+
+  final int index;
   final IconData icon;
   final String label;
-  const _NavItem({required this.icon, required this.label});
+  final bool active;
+  final bool compact;
+  final VoidCallback onTap;
+
+  @override
+  State<_NavItem> createState() => _NavItemState();
+}
+
+class _NavItemState extends State<_NavItem> {
+  bool _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final lit = widget.active || _hover;
+    final color = widget.active
+        ? AppColors.textHi
+        : _hover
+            ? AppColors.accentDim
+            : AppColors.textLo;
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(widget.icon, size: widget.compact ? 19 : 15, color: color),
+                if (!widget.compact) ...[
+                  const SizedBox(width: Space.sm),
+                  Text(
+                    '0${widget.index + 1}',
+                    style: AppType.mono(
+                      size: 9,
+                      color: lit ? AppColors.signal : AppColors.textLo,
+                      tracking: 0.5,
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  Text(
+                    widget.label.toUpperCase(),
+                    style: AppType.label(size: 10, color: color),
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 7),
+            // Gradient underscore: the active marker.
+            AnimatedContainer(
+              duration: Motion.fast,
+              curve: Motion.out,
+              height: 2,
+              width: widget.active ? (widget.compact ? 22 : 46) : 0,
+              decoration: const BoxDecoration(
+                gradient: Grads.brand,
+                borderRadius: Radii.pillAll,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

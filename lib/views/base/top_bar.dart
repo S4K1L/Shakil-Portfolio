@@ -1,89 +1,81 @@
 import 'package:flutter/material.dart';
 
+import '../../utils/theme/theme.dart';
+import '../../utils/theme/tokens.dart';
+import '../../utils/theme/typography.dart';
+
+/// Status bar. Reads as a device header: a chamfered monogram, a path
+/// breadcrumb, and the availability readout that used to float as a separate
+/// pill in the top-right corner of the hero.
 class TopBar extends StatelessWidget {
-  final VoidCallback? onIconTap;
-  const TopBar({super.key, this.onIconTap});
+  const TopBar({super.key, required this.availability});
+
+  final String availability;
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < 760;
+    final compact = Breaks.isCompact(context);
 
     return Container(
-      height: 44,
-      padding: const EdgeInsets.symmetric(horizontal: 18),
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.35),
-        border: Border(
-          bottom: BorderSide(
-              color: Colors.white.withValues(alpha: 0.08), width: 1),
-        ),
+      height: 54,
+      padding: EdgeInsets.symmetric(
+        horizontal: compact ? Space.lg : Space.xl,
+      ),
+      decoration: const BoxDecoration(
+        color: Color(0xB30A0C13),
+        border: Border(bottom: BorderSide(color: AppColors.line)),
       ),
       child: Row(
         children: [
-          // macOS-style window dots
-          Row(
-            children: [
-              _dot(const Color(0xFFFF5F56)),
-              const SizedBox(width: 6),
-              _dot(const Color(0xFFFFBD2E)),
-              const SizedBox(width: 6),
-              _dot(const Color(0xFF27C93F)),
-            ],
-          ),
-          const SizedBox(width: 18),
-          Row(
-            children: [
-              const Icon(Icons.terminal_rounded,
-                  size: 14, color: Colors.greenAccent),
-              const SizedBox(width: 6),
-              Text(
-                isMobile ? "shakil@os" : "shakil@os ~ / portfolio",
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontFamily: "monospace",
-                  color: Colors.white70,
-                ),
-              ),
-            ],
-          ),
+          const _Monogram(),
+          const SizedBox(width: Space.md),
+          if (!compact)
+            Text(
+              'shakil-mahmud / portfolio',
+              style: AppType.mono(size: 11, color: AppColors.textLo),
+            ),
           const Spacer(),
-          if (!isMobile) ...[
-            Container(
-              width: 6,
-              height: 6,
-              decoration: const BoxDecoration(
-                color: Colors.greenAccent,
-                shape: BoxShape.circle,
-              ),
+          if (!compact) ...[
+            Text(
+              availability.toUpperCase(),
+              style: AppType.label(size: 9.5, color: AppColors.textMid),
             ),
-            const SizedBox(width: 6),
-            const Text(
-              "LIVE",
-              style: TextStyle(
-                color: Colors.greenAccent,
-                fontSize: 10,
-                letterSpacing: 2,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(width: 14),
+            const SizedBox(width: Space.md),
           ],
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Image.asset(
-              "assets/images/bd.png",
-              height: 18,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-            ),
+          Image.asset(
+            'assets/images/bd.png',
+            height: 14,
+            filterQuality: FilterQuality.medium,
+            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
           ),
         ],
       ),
     );
   }
+}
 
-  Widget _dot(Color c) => Container(
-        width: 10,
-        height: 10,
-        decoration: BoxDecoration(color: c, shape: BoxShape.circle),
-      );
+class _Monogram extends StatelessWidget {
+  const _Monogram();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 26,
+      height: 26,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        gradient: Grads.brand,
+        borderRadius: Radii.controlAll,
+      ),
+      child: Text(
+        'S4',
+        style: AppType.mono(
+          size: 10.5,
+          color: AppColors.background,
+          weight: FontWeight.w700,
+          tracking: 0,
+        ),
+      ),
+    );
+  }
 }
