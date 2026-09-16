@@ -122,23 +122,28 @@ class PersonalData {
   // WORK EXPERIENCE
   final workExperience = const [
     {
+      "role": "Lead App Developer",
+      "company": "Orpheus Private Limited",
+      "duration": "03/2026 - Present",
+      "tasks": [
+        "Led the end-to-end development of high-performance, scalable mobile applications using Flutter.",
+        "Designed and implemented robust application architecture, state management, and reusable components.",
+        "Integrated RESTful APIs and third-party services while ensuring secure and reliable data communication.",
+        "Led performance optimization initiatives, including caching, efficient API handling, and responsive UI implementation.",
+        "Reviewed code, established development best practices, and guided team members to maintain high-quality and maintainable code.",
+        "Collaborated with stakeholders to translate business requirements into scalable technical solutions.",
+        "Implemented modern UI/UX patterns, animations, and responsive designs to deliver polished user experiences.",
+        "Managed application releases, debugging, deployment, and production issue resolution across Android and iOS."
+      ]
+    },
+    {
       "role": "Mid-Level Flutter Developer (Onsite)",
       "company": "Join Venture AI",
-      "duration": "08/2025 - Present",
+      "duration": "05/2025 - 2/2026",
       "tasks": [
         "Developed and maintained cross-platform mobile apps using Flutter & Dart.",
         "Integrated REST APIs, Firebase services, and AI-based modules.",
         "Collaborated with UI/UX designers and backend engineers to deliver pixel-perfect features."
-      ],
-    },
-    {
-      "role": "Mobile App Developer (Remote)",
-      "company": "mADestic Digital",
-      "duration": "04/2025 - 08/2025",
-      "tasks": [
-        "Built a high-performance mobile app",
-        "Implemented caching, performance optimization, and intuitive UI design.",
-        "Integrated multiple RESTful APIs and modern animations."
       ],
     },
     {
@@ -463,40 +468,169 @@ class PersonalData {
 
   final List<Map<String, String>> githubRepos = const [
     // ── Client & production apps ──
-    {"name": "Uber", "title": "App Rolling", "lang": "Dart", "desc": "Ride-hailing app with live tracking, booking flow and receipts."},
-    {"name": "Crypto-Education", "title": "The Clue", "lang": "Dart", "desc": "Bite-sized crypto learning with lessons, quizzes and progress."},
-    {"name": "Kunchi-Hidup", "title": "Chakra Quiz", "lang": "Dart", "desc": "Interactive chakra assessment with personalised results."},
-    {"name": "Mapd", "title": "Map'd", "lang": "Dart", "desc": "Smart travel companion with AI route planning and offline maps."},
-    {"name": "Trade-Logistics", "title": "Trade Logistics", "lang": "Dart", "desc": "End-to-end trade logistics and shipment tracking platform."},
-    {"name": "MSI-Medicine-Management", "title": "MSI Medicine Management", "lang": "Dart", "desc": "Hospital medicine inventory and dispensing system."},
-    {"name": "Apartment-Inspection", "title": "Apartment Inspection", "lang": "Dart", "desc": "Inspection reports with photos, checklists and PDF export."},
-    {"name": "JR-Motos", "title": "JR Motos", "lang": "Dart", "desc": "Motorcycle service and booking platform for workshops."},
-    {"name": "Salon-Seat", "title": "Salon Seat", "lang": "Dart", "desc": "Salon booking and reservation app with real-time availability."},
-    {"name": "Best-Photo-Book", "title": "Best Photo Book", "lang": "Dart", "desc": "Design and order custom photo books straight from your gallery."},
+    {
+      "name": "Uber",
+      "title": "App Rolling",
+      "lang": "Dart",
+      "desc": "Ride-hailing app with live tracking, booking flow and receipts."
+    },
+    {
+      "name": "Crypto-Education",
+      "title": "The Clue",
+      "lang": "Dart",
+      "desc": "Bite-sized crypto learning with lessons, quizzes and progress."
+    },
+    {
+      "name": "Kunchi-Hidup",
+      "title": "Chakra Quiz",
+      "lang": "Dart",
+      "desc": "Interactive chakra assessment with personalised results."
+    },
+    {
+      "name": "Mapd",
+      "title": "Map'd",
+      "lang": "Dart",
+      "desc": "Smart travel companion with AI route planning and offline maps."
+    },
+    {
+      "name": "Trade-Logistics",
+      "title": "Trade Logistics",
+      "lang": "Dart",
+      "desc": "End-to-end trade logistics and shipment tracking platform."
+    },
+    {
+      "name": "MSI-Medicine-Management",
+      "title": "MSI Medicine Management",
+      "lang": "Dart",
+      "desc": "Hospital medicine inventory and dispensing system."
+    },
+    {
+      "name": "Apartment-Inspection",
+      "title": "Apartment Inspection",
+      "lang": "Dart",
+      "desc": "Inspection reports with photos, checklists and PDF export."
+    },
+    {
+      "name": "JR-Motos",
+      "title": "JR Motos",
+      "lang": "Dart",
+      "desc": "Motorcycle service and booking platform for workshops."
+    },
+    {
+      "name": "Salon-Seat",
+      "title": "Salon Seat",
+      "lang": "Dart",
+      "desc": "Salon booking and reservation app with real-time availability."
+    },
+    {
+      "name": "Best-Photo-Book",
+      "title": "Best Photo Book",
+      "lang": "Dart",
+      "desc": "Design and order custom photo books straight from your gallery."
+    },
 
     // ── AI & data ──
-    {"name": "Mental-Health-Companion", "title": "Mental Health Companion", "lang": "Dart", "desc": "GPT-4o wellness chat with mood tracking and guided prompts."},
-    {"name": "PillowTalk-AI", "title": "PillowTalk AI", "lang": "Dart", "desc": "AI conversation companion for bedtime stories and wellness."},
-    {"name": "Tiktok-Dashboard", "title": "TikTok Dashboard", "lang": "Dart", "desc": "Creator analytics dashboard for TikTok metrics and growth."},
+    {
+      "name": "Mental-Health-Companion",
+      "title": "Mental Health Companion",
+      "lang": "Dart",
+      "desc": "GPT-4o wellness chat with mood tracking and guided prompts."
+    },
+    {
+      "name": "PillowTalk-AI",
+      "title": "PillowTalk AI",
+      "lang": "Dart",
+      "desc": "AI conversation companion for bedtime stories and wellness."
+    },
+    {
+      "name": "Tiktok-Dashboard",
+      "title": "TikTok Dashboard",
+      "lang": "Dart",
+      "desc": "Creator analytics dashboard for TikTok metrics and growth."
+    },
 
     // ── Commerce & civic ──
-    {"name": "Smart-Checkout-System", "title": "Smart Checkout", "lang": "Dart", "desc": "Self-checkout POS with barcode scanning and payments."},
-    {"name": "XPENSA", "title": "XPENSA", "lang": "Dart", "desc": "Expense tracking and task management in one clean app."},
-    {"name": "Evoting-System", "title": "E-Voting System", "lang": "Dart", "desc": "Secure digital voting system with verified identities."},
-    {"name": "Doctor-Appointment", "title": "Doctor Appointment", "lang": "Dart", "desc": "Book doctors, manage appointments and get reminders."},
-    {"name": "Blood-Donation", "title": "Blood Donation", "lang": "Dart", "desc": "Find donors, request blood and track hospital requests."},
-    {"name": "Event-Discovery", "title": "Event Discovery", "lang": "Dart", "desc": "Discover, book and share local events with friends."},
-    {"name": "Match-Making-App", "title": "Match Making", "lang": "Dart", "desc": "Dating app with real-time chat and smart filters."},
-    {"name": "Shakil-Portfolio", "title": "This Portfolio", "lang": "Dart", "desc": "The site you're reading — Flutter Web, custom design system."},
+    {
+      "name": "Smart-Checkout-System",
+      "title": "Smart Checkout",
+      "lang": "Dart",
+      "desc": "Self-checkout POS with barcode scanning and payments."
+    },
+    {
+      "name": "XPENSA",
+      "title": "XPENSA",
+      "lang": "Dart",
+      "desc": "Expense tracking and task management in one clean app."
+    },
+    {
+      "name": "Evoting-System",
+      "title": "E-Voting System",
+      "lang": "Dart",
+      "desc": "Secure digital voting system with verified identities."
+    },
+    {
+      "name": "Doctor-Appointment",
+      "title": "Doctor Appointment",
+      "lang": "Dart",
+      "desc": "Book doctors, manage appointments and get reminders."
+    },
+    {
+      "name": "Blood-Donation",
+      "title": "Blood Donation",
+      "lang": "Dart",
+      "desc": "Find donors, request blood and track hospital requests."
+    },
+    {
+      "name": "Event-Discovery",
+      "title": "Event Discovery",
+      "lang": "Dart",
+      "desc": "Discover, book and share local events with friends."
+    },
+    {
+      "name": "Match-Making-App",
+      "title": "Match Making",
+      "lang": "Dart",
+      "desc": "Dating app with real-time chat and smart filters."
+    },
+    {
+      "name": "Shakil-Portfolio",
+      "title": "This Portfolio",
+      "lang": "Dart",
+      "desc": "The site you're reading — Flutter Web, custom design system."
+    },
 
     // ── Beyond Flutter ──
-    {"name": "custom-flutter-project", "title": "Custom Flutter CLI", "lang": "TypeScript", "desc": "CLI tooling to scaffold opinionated Flutter projects fast."},
-    {"name": "Lost-and-Found-Portal", "title": "Lost & Found Portal", "lang": "Java", "desc": "JavaFX and MySQL lost-and-found system for campuses."},
-    {"name": "RFID-Based-Attendance-and-Gate-System-for-SMUCT", "title": "RFID Attendance & Gate", "lang": "C++", "desc": "RFID scanner, Arduino, servo gate and Excel logging."},
-    {"name": "IOT-Based-Health-Monitoring-Device", "title": "IoT Health Device", "lang": "C++", "desc": "Arduino-based wearable health monitoring device."},
-    {"name": "IOT_Based_GreenHouse_Gerden_and_Agricultural_Monitoring_System", "title": "IoT Greenhouse", "lang": "C++", "desc": "Humidity, soil and temperature sensing with pump control."},
+    {
+      "name": "custom-flutter-project",
+      "title": "Custom Flutter CLI",
+      "lang": "TypeScript",
+      "desc": "CLI tooling to scaffold opinionated Flutter projects fast."
+    },
+    {
+      "name": "Lost-and-Found-Portal",
+      "title": "Lost & Found Portal",
+      "lang": "Java",
+      "desc": "JavaFX and MySQL lost-and-found system for campuses."
+    },
+    {
+      "name": "RFID-Based-Attendance-and-Gate-System-for-SMUCT",
+      "title": "RFID Attendance & Gate",
+      "lang": "C++",
+      "desc": "RFID scanner, Arduino, servo gate and Excel logging."
+    },
+    {
+      "name": "IOT-Based-Health-Monitoring-Device",
+      "title": "IoT Health Device",
+      "lang": "C++",
+      "desc": "Arduino-based wearable health monitoring device."
+    },
+    {
+      "name": "IOT_Based_GreenHouse_Gerden_and_Agricultural_Monitoring_System",
+      "title": "IoT Greenhouse",
+      "lang": "C++",
+      "desc": "Humidity, soil and temperature sensing with pump control."
+    },
   ];
-
 
   String repoUrl(String repoName) => "https://github.com/S4K1L/$repoName";
 }
