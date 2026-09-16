@@ -139,7 +139,7 @@ class PersonalData {
     {
       "role": "Mid-Level Flutter Developer (Onsite)",
       "company": "Join Venture AI",
-      "duration": "05/2025 - 2/2026",
+      "duration": "05/2025 - 02/2026",
       "tasks": [
         "Developed and maintained cross-platform mobile apps using Flutter & Dart.",
         "Integrated REST APIs, Firebase services, and AI-based modules.",
