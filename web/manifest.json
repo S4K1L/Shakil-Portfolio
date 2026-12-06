@@ -3,9 +3,9 @@
     "short_name": "Shakil Mahmud",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#03060A",
-    "theme_color": "#00FF88",
-    "description": "Shakil Mahmud — Mid-Level Flutter Developer & Software Engineer. Portfolio of cross-platform mobile apps, AI integrations, and beautiful UX.",
+    "background_color": "#eef0f3",
+    "theme_color": "#eef0f3",
+    "description": "Shakil Mahmud — Software Engineer, Flutter Developer and CTO. Portfolio of cross-platform mobile apps, AI integrations, and beautiful UX.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

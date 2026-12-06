@@ -13,11 +13,12 @@ class PersonalData {
   final String name = "Shakil Mahmud";
   final String handle = "@s4k1l";
   final String location = "Dhaka, Bangladesh";
-  final String role = "Software Engineer · Flutter Developer";
+  final String address = "Uttara, Dhaka-1230, Bangladesh";
+  final String role = "Software Engineer · Flutter Developer · CTO at Orpheus";
   final String availability = "Open to opportunities";
 
   final String intro =
-      "Hi, I'm Shakil Mahmud, a Flutter developer with a proven track record in building high-performance mobile applications, including task management and eCommerce solutions. Proficient in REST API integration and state management using GetX, with a strong commitment to delivering efficient, scalable, and user-friendly applications.";
+      "Software engineer and CTO with production experience shipping cross-platform Flutter apps to the App Store and Google Play. Strengths: real-time features, subscriptions and payments, REST API integration and clean architecture with GetX. I have taken products from design to store release across social, travel, crypto education and retail/ERP.";
 
   final String tagline =
       "I build elegant, high-performance mobile apps that merge creativity and technology.";
@@ -42,47 +43,139 @@ class PersonalData {
   final String contact = "tel:+8801602167548";
   final String phone = "+8801602167548";
   final String cv =
-      "https://drive.google.com/file/d/1RVh927Z30PWX7Ndp5qQe4mHK_MEFecjz/view?usp=sharing";
+      "https://drive.google.com/file/d/1mZK0owGsnFNzrtQKTi90UU6P01lz82CN/view?usp=sharing";
 
   // STATS (animated counters)
   // Figures a recruiter can verify from the links on this page. The previous
   // set claimed "150+ Projects Delivered" and "50+ Happy Clients" against
   // three years and sixty repositories.
   final List<Map<String, dynamic>> stats = const [
-    {"value": 3, "suffix": "+", "label": "Years shipping Flutter"},
+    {"value": 3, "suffix": "+", "label": "years shipping Flutter"},
     {"value": 60, "suffix": "+", "label": "Public repositories"},
     {"value": 3, "suffix": "", "label": "Companies shipped for"},
     {"value": 6, "suffix": "", "label": "Competitions won"},
   ];
 
-  // SKILLS (main technical)
-  final skills = const [
-    // Core Stack First
-    {"name": "FLUTTER", "icon": "assets/icons/flutter.png"},
-    {"name": "DART", "icon": "assets/icons/dart.png"},
-    {"name": "GETX", "icon": "assets/icons/getx.png"},
-    {"name": "REST API", "icon": "assets/icons/rest_api.png"},
-    {"name": "FIREBASE", "icon": "assets/icons/firebase.png"},
-    {"name": "SUPABASE", "icon": "assets/icons/supabase.png"},
+  // ─── Portfolio page copy (design: smartduke.studio/demo/crew-colour) ───
 
-    // Programming Languages
-    {"name": "PYTHON", "icon": "assets/icons/python.png"},
-    {"name": "C", "icon": "assets/icons/c.png"},
-    {"name": "C++", "icon": "assets/icons/c++.png"},
+  final String firstName = "Shakil";
 
-    // CS Fundamentals
-    {"name": "OOP", "icon": "assets/icons/oop.png"},
-    {"name": "ALGORITHMS", "icon": "assets/icons/algorithm.png"},
-    {"name": "PROBLEM SOLVING", "icon": "assets/icons/problem_solving.png"},
+  /// Name shown in the top-left brand lockup.
+  final String brandName = "SHAKIL MAHMUD";
+  final String heroGreeting = "Hi, I'm Shakil";
+  final String heroIntro =
+      "Software engineer and CTO shipping Flutter apps to the App Store and Google Play, from design to store release.";
+  final String availabilityLine = "Taking new projects";
+  final String timezone = "Dhaka";
+  final int utcOffsetHours = 6;
 
-    // Hardware / IoT
-    {"name": "IOT", "icon": "assets/icons/iot.png"},
-
-    // Tools & Collaboration
-    {"name": "FIGMA", "icon": "assets/icons/figma.png"},
-    {"name": "GIT", "icon": "assets/icons/git.png"},
-    {"name": "GITHUB", "icon": "assets/icons/github.png"},
+  /// Figma-style "comment" callouts floating around the hero portrait.
+  final List<Map<String, String>> heroNotes = const [
+    {"text": "Flutter apps"},
+    {"text": "API design"},
+    {"text": "AI features"},
   ];
+
+  /// Hero stat counters: value, suffix, label.
+  final List<(int, String, String)> heroStats = const [
+    (3, "+", "years shipping Flutter"),
+    (100, "+", "projects shipped"),
+    (22, "+", "happy clients"),
+  ];
+
+  final String clientsLabel = "Teams I've shipped with";
+  final List<String> clients = const [
+    "Orpheus",
+    "Join Venture AI",
+    "Globalite",
+    "mADestic Digital",
+    "Flutter",
+    "Firebase",
+    "Supabase",
+    "GetX",
+    "Django",
+    "Figma",
+  ];
+
+  /// Work filter chips -> the project categories each one covers.
+  final Map<String, List<String>> workFilters = const {
+    "All": [],
+    "Lifestyle": ["Social", "Wellness", "Health"],
+    "Mobility & AI": ["Mobility", "AI", "Travel"],
+    "Education": ["Education"],
+    "eCommerce": ["eCommerce"],
+  };
+
+  final String aboutLead =
+      "I'm Shakil, a software engineer and CTO at Orpheus. I ship cross-platform Flutter apps to the App Store and Google Play, with a focus on real-time features, subscriptions and payments, REST API integration and clean architecture with GetX. I've taken products from design to store release across social, travel, crypto education and retail/ERP.";
+
+  final List<(String, String)> aboutFacts = const [
+    ("Based in", "Uttara, Dhaka, Bangladesh"),
+    ("Shipping since", "2023"),
+    ("Currently", "CTO, Orpheus"),
+    ("Languages", "English · Bangla"),
+    ("Education", "BSc in CSE, SMUCT"),
+    ("Off duty", "Gaming & exploring new tech"),
+  ];
+
+  final List<String> aboutTools = const [
+    "Flutter",
+    "Dart",
+    "GetX",
+    "REST APIs",
+    "Firebase",
+    "Supabase",
+    "WebSockets",
+    "C / C++",
+    "MySQL",
+    "Git & GitHub",
+    "App publication",
+    "Figma",
+    "IoT",
+    "Problem solving",
+  ];
+
+  /// Four service tiles (title, text, chips, tone 1-6).
+  final List<Map<String, dynamic>> serviceTiles = const [
+    {
+      "title": "Mobile apps",
+      "text":
+          "Production-ready Flutter apps for Android & iOS with pixel-perfect UI.",
+      "items": ["Android + iOS", "POS & ERP", "Store releases"],
+      "tone": 2,
+    },
+    {
+      "title": "APIs",
+      "text":
+          "REST & GraphQL integration with Firebase, Supabase, Django and Node.",
+      "items": ["REST", "Realtime", "Secure auth"],
+      "tone": 1,
+    },
+    {
+      "title": "AI",
+      "text":
+          "GPT, vision APIs and smart recommendations that make an app feel intelligent.",
+      "items": ["GPT-4o", "Vision + NLP", "Smart UX"],
+      "tone": 4,
+    },
+    {
+      "title": "UI & motion",
+      "text": "Figma-to-Flutter with custom animations and micro-interactions.",
+      "items": ["Figma ➜ Flutter", "Motion", "Delight"],
+      "tone": 3,
+    },
+  ];
+
+  /// What each process step hands over (shown under the divider on its card).
+  final List<String> processOutputs = const [
+    "Goals · Scope · Plan",
+    "Wireframes · Prototype",
+    "Flutter · APIs · Tests",
+    "Stores · Analytics · Support",
+  ];
+
+  /// Testimonial tile tones (2 = blue, 4 = pink, 3 = lime).
+  final List<int> testimonialTones = const [2, 4, 3];
 
   // TECH STACK (for marquee)
   final List<String> techStack = const [
@@ -115,45 +208,57 @@ class PersonalData {
     {
       "degree": "BSc in CSE",
       "institute": "Shanto-Mariam University of Creative Technology",
-      "grad": "Expected Graduation: Nov 2026",
+      "grad": "11/2022 - Pending",
+      "place": "Bangladesh",
     },
+  ];
+
+  final List<(String, String)> languages = const [
+    ("English", "Professional proficiency"),
+    ("Bangla", "Native or bilingual"),
+  ];
+
+  final List<String> interests = const [
+    "Gaming, a hobby that sharpens strategic thinking and problem-solving",
+    "Exploring new technologies and innovations in software development",
   ];
 
   // WORK EXPERIENCE
   final workExperience = const [
     {
-      "role": "Lead App Developer",
+      "role": "Chief Technology Officer",
       "company": "Orpheus Private Limited",
-      "duration": "03/2026 - Present",
+      "duration": "05/2026 - Present",
+      "place": "Dhaka, Bangladesh",
+      "about": "Business software products (POS and ERP)",
       "tasks": [
-        "Led the end-to-end development of high-performance, scalable mobile applications using Flutter.",
-        "Designed and implemented robust application architecture, state management, and reusable components.",
-        "Integrated RESTful APIs and third-party services while ensuring secure and reliable data communication.",
-        "Led performance optimization initiatives, including caching, efficient API handling, and responsive UI implementation.",
-        "Reviewed code, established development best practices, and guided team members to maintain high-quality and maintainable code.",
-        "Collaborated with stakeholders to translate business requirements into scalable technical solutions.",
-        "Implemented modern UI/UX patterns, animations, and responsive designs to deliver polished user experiences.",
-        "Managed application releases, debugging, deployment, and production issue resolution across Android and iOS."
-      ]
+        "Lead technical strategy and delivery of PharmaCare POS and Dynamic POS (supershop/retail).",
+        "Design system architecture across Flutter, Firebase and REST backends; guide the team on code quality.",
+        "Delivered production POS products for pharmacy and retail operations.",
+      ],
     },
     {
       "role": "Mid-Level Flutter Developer (Onsite)",
       "company": "Join Venture AI",
-      "duration": "05/2025 - 02/2026",
+      "duration": "05/2025 - 04/2026",
+      "place": "Bangladesh",
+      "about": "A company specializing in mobile application development",
       "tasks": [
-        "Developed and maintained cross-platform mobile apps using Flutter & Dart.",
-        "Integrated REST APIs, Firebase services, and AI-based modules.",
-        "Collaborated with UI/UX designers and backend engineers to deliver pixel-perfect features."
+        "Built and maintained cross-platform Android and iOS apps with Flutter and Dart, with a focus on smooth performance and modern UI/UX.",
+        "Integrated REST APIs, Firebase services and third-party SDKs for scalable, secure mobile solutions.",
+        "Worked with designers, backend engineers and product teams to ship releases, including re: social, TheClue and Map'D.",
       ],
     },
     {
       "role": "Software Developer (Remote)",
-      "company": "Globalite Solutions, Malaysia",
-      "duration": "03/2024 - 04/2025",
+      "company": "Globalite Solutions",
+      "duration": "10/2023 - 03/2025",
+      "place": "Malaysia",
+      "about": "A remote software development company",
       "tasks": [
-        "Developed and maintained multiple production-grade Flutter applications.",
-        "Projects include: Expense Tracker, Mental Health Care Bot (GPT-4o), Ecommerce Platform.",
-        "Worked with GetX, Firebase Auth, and secure data persistence."
+        "Engineered and maintained robust Flutter applications, directly boosting user retention and engagement metrics.",
+        "Optimized application performance and state management to significantly reduce load times and improve fluidity.",
+        "Expanded app ecosystems by seamlessly integrating multiple RESTful APIs and third-party services.",
       ],
     },
   ];
@@ -297,7 +402,7 @@ class PersonalData {
   final List<Map<String, dynamic>> projects = const [
     {
       "name": "re:",
-      "desc": "A next-gen social app for authentic sharing.",
+      "desc": "Social interactivity through real-time communication.",
       "image": "assets/projects/re.png",
       "category": "Social",
       "tech": [
@@ -307,13 +412,13 @@ class PersonalData {
         "SharedPreferences",
       ],
       "features": [
-        "Real-time chatting",
-        "Smart video reaction shares",
-        "Auto delete of old media in 48 hours",
+        "Real-time chat with invitations via Twilio",
+        "Live reactions on video or image",
+        "Push notifications using OneSignal",
       ],
       "store": "https://apps.apple.com/us/app/re-social/id6754686897",
       "github": "https://github.com/S4K1L/REE-Social-Media.git",
-      "date": "11/2025",
+      "date": "09/2025",
       "featured": true,
     },
     {
@@ -358,9 +463,10 @@ class PersonalData {
     },
     {
       "name": "Map'd",
-      "desc": "A smart travel companion with AI route planning.",
+      "desc":
+          "A travel-focused social app built around an interactive world map.",
       "image": "assets/projects/mapd.png",
-      "category": "AI",
+      "category": "Travel",
       "tech": [
         "Flutter",
         "Django REST Framework",
@@ -368,17 +474,18 @@ class PersonalData {
         "SharedPreferences",
       ],
       "features": [
-        "Offline maps & navigation",
-        "AI trip suggestions",
-        "Community chat & recommendations",
+        "Interactive world-map features for user engagement",
+        "Responsive Flutter UI",
+        "Clean architecture with scalable state management",
       ],
       "github": "https://github.com/S4K1L/Mapd.git",
-      "date": "08/2025",
+      "date": "12/2025",
       "featured": true,
     },
     {
       "name": "The Clue",
-      "desc": "A modern crypto learning app with bite-sized lessons.",
+      "desc":
+          "AI-powered crypto education with live classes and a smart chatbot.",
       "image": "assets/projects/theClue.png",
       "category": "Education",
       "tech": [
@@ -388,14 +495,14 @@ class PersonalData {
         "SharedPreferences",
       ],
       "features": [
-        "Guided learning modules",
-        "Progress tracking & quizzes",
-        "Offline lesson caching",
+        "Live classes, course management and video-based learning",
+        "Intelligent chatbot with real-time AI support",
+        "Subscriptions via RevenueCat, secure payments and premium access",
       ],
       "store":
           "https://play.google.com/store/apps/details?id=com.corinnareibchen.crypto_education&pcampaignid=web_share",
       "github": "https://github.com/S4K1L/Crypto-Education.git",
-      "date": "04/2025",
+      "date": "10/2025",
       "featured": true,
     },
     {
@@ -414,38 +521,6 @@ class PersonalData {
       "date": "07/2024",
       "featured": false,
     },
-    {
-      "name": "Grocery Master",
-      "desc":
-          "A comprehensive grocery shopping app with real-time inventory tracking and seamless checkout experience.",
-      "image": "assets/projects/grocery_master.png",
-      "category": "eCommerce",
-      "tech": ["Flutter", "Firebase", "GetX", "Stripe API"],
-      "features": [
-        "Browse and search groceries with ease",
-        "Real-time stock updates and availability",
-        "Secure checkout"
-      ],
-      "github": "https://github.com/S4K1L/Grocery-Master.git",
-      "date": "06/2024",
-      "featured": false,
-    },
-    {
-      "name": "CadeFit",
-      "desc":
-          "A fitness tracking and workout app designed to help users achieve their health goals and stay motivated.",
-      "image": "assets/projects/cadeFit.png",
-      "category": "Health",
-      "tech": ["Flutter", "Firebase", "GetX", "SharedPreferences"],
-      "features": [
-        "Personalized workout plans",
-        "Track fitness progress and milestones",
-        "Set goals and get motivation"
-      ],
-      "github": "https://github.com/S4K1L/CadeFit.git",
-      "date": "05/2024",
-      "featured": false,
-    }
   ];
 
   // Quick list of project categories for filter tabs

@@ -6,11 +6,11 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="theme-color" content="#06070C">
+  <meta name="theme-color" content="#eef0f3">
 
   <!-- Primary SEO -->
   <title>Shakil Mahmud · Flutter Developer & Software Engineer Portfolio</title>
-  <meta name="description" content="Shakil Mahmud — Mid-Level Flutter Developer & Software Engineer from Dhaka, Bangladesh. I build elegant, high-performance Android & iOS apps with Flutter, Dart, Firebase, GetX, REST APIs and AI integrations.">
+  <meta name="description" content="Shakil Mahmud — Software Engineer, Flutter Developer and CTO at Orpheus from Dhaka, Bangladesh. I ship cross-platform Flutter apps to the App Store and Google Play: real-time features, payments, REST APIs and clean architecture with GetX.">
   <meta name="keywords" content="Shakil Mahmud, s4k1l, Flutter Developer, Software Engineer, Bangladesh, Dhaka, Mobile App Developer, Dart, GetX, Firebase, Supabase, REST API, Portfolio, Hire Flutter Developer">
   <meta name="author" content="Shakil Mahmud">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -40,7 +40,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Shakil Mahmud">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
@@ -53,10 +53,10 @@
     "@type": "Person",
     "name": "Shakil Mahmud",
     "alternateName": "s4k1l",
-    "jobTitle": "Mid-Level Flutter Developer & Software Engineer",
+    "jobTitle": "Software Engineer, Flutter Developer & CTO",
     "worksFor": {
       "@type": "Organization",
-      "name": "Join Venture AI"
+      "name": "Orpheus Private Limited"
     },
     "address": {
       "@type": "PostalAddress",
@@ -79,140 +79,47 @@
   </script>
 
 
-  <!-- Boot loader styles. Palette and type mirror the Flutter app exactly, so
-       the handover at first frame is invisible. Pure CSS, no external assets,
-       so it paints before anything else downloads. -->
+  <!-- Boot loader: same palette as the Flutter app so the handover is seamless. -->
   <style>
-    :root {
-      --bg: #06070C;
-      --panel: #0F121B;
-      --accent: #6D6BFF;
-      --signal: #22E7C8;
-      --text-lo: #5C6478;
-      --line: rgba(255, 255, 255, 0.08);
-    }
-
-    html, body {
-      height: 100%;
-      margin: 0;
-      background-color: var(--bg);
-      color: #EDF0F7;
-      font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
-      overflow: hidden;
-    }
-
+    html, body { height: 100%; margin: 0; background: #eef0f3; overflow: hidden; }
     #flutter-loader {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 26px;
-      padding: 24px;
-      box-sizing: border-box;
-      background: var(--bg);
-      z-index: 9999;
-      transition: opacity .3s ease;
+      position: fixed; inset: 0; display: grid; place-items: center;
+      background: #eef0f3; z-index: 9999; transition: opacity .3s ease;
     }
-
-    /* Same measured grid the app paints behind its content. */
-    #flutter-loader::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: 44px 44px;
-      opacity: .5;
-      mask-image: radial-gradient(ellipse at center, #000 35%, transparent 78%);
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 78%);
-    }
-
-    /* Chamfered monogram — the hero portrait's frame, in miniature. */
-    .mark {
-      position: relative;
-      width: 74px;
-      height: 74px;
-      display: grid;
-      place-items: center;
-      background: var(--panel);
-      clip-path: polygon(
-        14px 0, calc(100% - 14px) 0, 100% 14px,
-        100% calc(100% - 14px), calc(100% - 14px) 100%,
-        14px 100%, 0 calc(100% - 14px), 0 14px
-      );
-      box-shadow: 0 0 60px rgba(109, 107, 255, .28);
-    }
-    .mark::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      padding: 1.4px;
-      background: linear-gradient(135deg, var(--accent), var(--signal));
-      clip-path: polygon(
-        14px 0, calc(100% - 14px) 0, 100% 14px,
-        100% calc(100% - 14px), calc(100% - 14px) 100%,
-        14px 100%, 0 calc(100% - 14px), 0 14px
-      );
-      -webkit-mask:
-        linear-gradient(#000 0 0) content-box,
-        linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-    }
-    .mark span {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      background: linear-gradient(135deg, #fff, var(--signal));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .caption {
-      position: relative;
-      font-size: 9.5px;
-      letter-spacing: 2.4px;
-      text-transform: uppercase;
-      color: var(--text-lo);
-    }
-
-    .bar {
-      position: relative;
-      width: min(280px, 70vw);
-      height: 2px;
-      background: var(--line);
-      overflow: hidden;
-    }
-    .bar::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      width: 40%;
-      background: linear-gradient(90deg, transparent, var(--accent), var(--signal), transparent);
-      animation: sweep 1.2s cubic-bezier(.4, 0, .2, 1) infinite;
-    }
-    @keyframes sweep {
-      0%   { transform: translateX(-110%); }
-      100% { transform: translateX(360%); }
-    }
-
     #flutter-loader.hide { opacity: 0; pointer-events: none; }
-
+    /* Round portrait with a progress ring orbiting outside it. */
+    .ld { position: relative; width: 132px; height: 132px; animation: ld-in .6s cubic-bezier(.2,.8,.2,1) both; }
+    .ld img {
+      position: absolute; inset: 17px; width: 98px; height: 98px; border-radius: 50%;
+      box-shadow: 0 0 0 3px #fff, 0 14px 30px -12px rgba(20,24,40,.35);
+      animation: ld-breathe 2.2s ease-in-out infinite;
+    }
+    .ld svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ld .track { fill: none; stroke: rgba(17,18,22,.08); stroke-width: 4; }
+    .ld .arc {
+      fill: none; stroke: #ff5a36; stroke-width: 4; stroke-linecap: round;
+      stroke-dasharray: 90 270; transform-origin: 50% 50%;
+      animation: ld-spin 1.2s cubic-bezier(.5,.1,.5,.9) infinite;
+    }
+    @keyframes ld-spin { to { transform: rotate(360deg); } }
+    @keyframes ld-breathe { 50% { transform: scale(.96); } }
+    @keyframes ld-in { from { opacity: 0; transform: scale(.9); } }
     @media (prefers-reduced-motion: reduce) {
-      .bar::before { animation: none; width: 100%; opacity: .5; }
+      .ld, .ld img { animation: none; }
+      .ld .arc { animation-duration: 3s; }
     }
   </style>
 </head>
 
 <body>
   <div id="flutter-loader" role="status" aria-label="Loading Shakil Mahmud's portfolio">
-    <div class="mark"><span>S4</span></div>
-    <div class="caption">Shakil Mahmud · Portfolio</div>
-    <div class="bar"></div>
+    <div class="ld">
+      <img src="icons/Icon-192.png" alt="" width="98" height="98" decoding="async">
+      <svg viewBox="0 0 132 132" aria-hidden="true">
+        <circle class="track" cx="66" cy="66" r="60"/>
+        <circle class="arc" cx="66" cy="66" r="60" pathLength="360"/>
+      </svg>
+    </div>
   </div>
 
   <script src="flutter_bootstrap.js" async></script>
