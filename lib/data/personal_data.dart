@@ -43,7 +43,11 @@ class PersonalData {
   final String contact = "tel:+8801602167548";
   final String phone = "+8801602167548";
   final String cv =
+<<<<<<< HEAD
       "https://drive.google.com/file/d/1mZK0owGsnFNzrtQKTi90UU6P01lz82CN/view?usp=sharing";
+=======
+      "https://drive.google.com/file/d/16RoL7PjVmGWBWgdK6T5XpbE1X4FrLVGv/view?usp=sharing";
+>>>>>>> 07e2bbf (Update personal data: change CV link and modify work experience role)
 
   // STATS (animated counters)
   // Figures a recruiter can verify from the links on this page. The previous
@@ -226,7 +230,11 @@ class PersonalData {
   // WORK EXPERIENCE
   final workExperience = const [
     {
+<<<<<<< HEAD
       "role": "Chief Technology Officer",
+=======
+      "role": "Software Engineer (Onsite)",
+>>>>>>> 07e2bbf (Update personal data: change CV link and modify work experience role)
       "company": "Orpheus Private Limited",
       "duration": "05/2026 - Present",
       "place": "Dhaka, Bangladesh",
