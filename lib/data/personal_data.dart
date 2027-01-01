@@ -14,11 +14,11 @@ class PersonalData {
   final String handle = "@s4k1l";
   final String location = "Dhaka, Bangladesh";
   final String address = "Uttara, Dhaka-1230, Bangladesh";
-  final String role = "Software Engineer · Flutter Developer · CTO at Orpheus";
+  final String role = "Software Engineer · Flutter Developer";
   final String availability = "Open to opportunities";
 
   final String intro =
-      "Software engineer and CTO with production experience shipping cross-platform Flutter apps to the App Store and Google Play. Strengths: real-time features, subscriptions and payments, REST API integration and clean architecture with GetX. I have taken products from design to store release across social, travel, crypto education and retail/ERP.";
+      "Software engineer with production experience shipping cross-platform Flutter apps to the App Store and Google Play. Strengths: real-time features, subscriptions and payments, REST API integration and clean architecture with GetX. I have taken products from design to store release across social, travel, crypto education and retail/ERP.";
 
   final String tagline =
       "I build elegant, high-performance mobile apps that merge creativity and technology.";
@@ -43,11 +43,7 @@ class PersonalData {
   final String contact = "tel:+8801602167548";
   final String phone = "+8801602167548";
   final String cv =
-<<<<<<< HEAD
-      "https://drive.google.com/file/d/1mZK0owGsnFNzrtQKTi90UU6P01lz82CN/view?usp=sharing";
-=======
       "https://drive.google.com/file/d/16RoL7PjVmGWBWgdK6T5XpbE1X4FrLVGv/view?usp=sharing";
->>>>>>> 07e2bbf (Update personal data: change CV link and modify work experience role)
 
   // STATS (animated counters)
   // Figures a recruiter can verify from the links on this page. The previous
@@ -68,7 +64,7 @@ class PersonalData {
   final String brandName = "SHAKIL MAHMUD";
   final String heroGreeting = "Hi, I'm Shakil";
   final String heroIntro =
-      "Software engineer and CTO shipping Flutter apps to the App Store and Google Play, from design to store release.";
+      "Software engineer shipping Flutter apps to the App Store and Google Play, from design to store release.";
   final String availabilityLine = "Taking new projects";
   final String timezone = "Dhaka";
   final int utcOffsetHours = 6;
@@ -111,12 +107,12 @@ class PersonalData {
   };
 
   final String aboutLead =
-      "I'm Shakil, a software engineer and CTO at Orpheus. I ship cross-platform Flutter apps to the App Store and Google Play, with a focus on real-time features, subscriptions and payments, REST API integration and clean architecture with GetX. I've taken products from design to store release across social, travel, crypto education and retail/ERP.";
+      "I'm Shakil, a software engineer. I ship cross-platform Flutter apps to the App Store and Google Play, with a focus on real-time features, subscriptions and payments, REST API integration and clean architecture with GetX. I've taken products from design to store release across social, travel, crypto education and retail/ERP.";
 
   final List<(String, String)> aboutFacts = const [
     ("Based in", "Uttara, Dhaka, Bangladesh"),
     ("Shipping since", "2023"),
-    ("Currently", "CTO, Orpheus"),
+    ("Currently", "Software Engineer, Orpheus"),
     ("Languages", "English · Bangla"),
     ("Education", "BSc in CSE, SMUCT"),
     ("Off duty", "Gaming & exploring new tech"),
@@ -126,6 +122,8 @@ class PersonalData {
     "Flutter",
     "Dart",
     "GetX",
+    "Bloc",
+    "Riverpod",
     "REST APIs",
     "Firebase",
     "Supabase",
@@ -133,9 +131,13 @@ class PersonalData {
     "C / C++",
     "MySQL",
     "Git & GitHub",
+    "CI/CD",
     "App publication",
-    "Figma",
     "IoT",
+    "Robotics",
+    "AI integration",
+    "UX design",
+    "Figma-to-Flutter",
     "Problem solving",
   ];
 
@@ -187,7 +189,7 @@ class PersonalData {
     "Dart",
     "GetX",
     "Provider",
-    "Bloc",
+    "BLoc",
     "Riverpod",
     "Firebase",
     "Supabase",
@@ -230,11 +232,7 @@ class PersonalData {
   // WORK EXPERIENCE
   final workExperience = const [
     {
-<<<<<<< HEAD
-      "role": "Chief Technology Officer",
-=======
       "role": "Software Engineer (Onsite)",
->>>>>>> 07e2bbf (Update personal data: change CV link and modify work experience role)
       "company": "Orpheus Private Limited",
       "duration": "05/2026 - Present",
       "place": "Dhaka, Bangladesh",
