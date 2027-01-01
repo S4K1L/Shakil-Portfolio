@@ -100,10 +100,12 @@ class PersonalData {
   /// Work filter chips -> the project categories each one covers.
   final Map<String, List<String>> workFilters = const {
     "All": [],
+    "Business": ["Business"],
     "Lifestyle": ["Social", "Wellness", "Health"],
     "Mobility & AI": ["Mobility", "AI", "Travel"],
     "Education": ["Education"],
     "eCommerce": ["eCommerce"],
+    "Games": ["Games"],
   };
 
   final String aboutLead =
@@ -141,16 +143,13 @@ class PersonalData {
     "Problem solving",
   ];
 
-  /// Four service tiles (title, text, detail points, chips, tone 1-6, and a
-  /// screenshot from a featured project with its name).
+  /// Four service rows (title, text, detail points, chips, tone 1-6).
   final List<Map<String, dynamic>> serviceTiles = const [
     {
       "title": "Mobile apps",
       "text":
           "Production-ready Flutter apps for Android & iOS with pixel-perfect UI.",
       "items": ["Android + iOS", "POS & ERP", "Store releases"],
-      "image": "assets/projects/mapd.png",
-      "source": "Map'd",
       "points": [
         "One Flutter codebase for both stores",
         "Clean architecture with scalable state",
@@ -163,8 +162,6 @@ class PersonalData {
       "text":
           "REST & GraphQL integration with Firebase, Supabase, Django and Node.",
       "items": ["REST", "Realtime", "Secure auth"],
-      "image": "assets/projects/re.png",
-      "source": "re:",
       "points": [
         "Real-time chat and live reactions",
         "Push notifications and third-party SDKs",
@@ -177,8 +174,6 @@ class PersonalData {
       "text":
           "GPT, vision APIs and smart recommendations that make an app feel intelligent.",
       "items": ["GPT-4o", "Vision + NLP", "Smart UX"],
-      "image": "assets/projects/theClue.png",
-      "source": "The Clue",
       "points": [
         "In-app chatbot with live answers",
         "Recommendations shaped to each user",
@@ -190,8 +185,6 @@ class PersonalData {
       "title": "UI & motion",
       "text": "Figma-to-Flutter with custom animations and micro-interactions.",
       "items": ["Figma ➜ Flutter", "Motion", "Delight"],
-      "image": "assets/projects/chakra.png",
-      "source": "Chakra Quiz",
       "points": [
         "Figma designs rebuilt pixel for pixel",
         "Custom transitions and micro-interactions",
@@ -434,7 +427,28 @@ class PersonalData {
   ];
 
   // PROJECTS
+  ///
+  /// "url" is a live site; without one a card opens "store", then "github".
+  /// A project without an "image" gets a typographic cover.
   final List<Map<String, dynamic>> projects = const [
+    {
+      "name": "Orbin",
+      "desc":
+          "One POS and management app for every kind of shop, in Bangla and English. Keeps selling offline and syncs later.",
+      "image": "assets/projects/orbin.jpg",
+      "category": "Business",
+      "url": "https://orbin.online/",
+      "date": "2026",
+    },
+    {
+      "name": "PharmaCare",
+      "desc":
+          "Pharmacy POS with stock, batches and expiry. Now part of Orbin.",
+      "image": "assets/projects/pharmacare.jpg",
+      "category": "Business",
+      "url": "https://pharmacarepos.orpheusit.com/",
+      "date": "2026",
+    },
     {
       "name": "re:",
       "desc": "Social interactivity through real-time communication.",
@@ -452,7 +466,6 @@ class PersonalData {
         "Push notifications using OneSignal",
       ],
       "store": "https://apps.apple.com/us/app/re-social/id6754686897",
-      "github": "https://github.com/S4K1L/REE-Social-Media.git",
       "date": "09/2025",
       "featured": true,
     },
@@ -556,6 +569,11 @@ class PersonalData {
       "date": "07/2024",
       "featured": false,
     },
+    {
+      "name": "BUBU",
+      "desc": "A game built with Flutter.",
+      "category": "Games",
+    },
   ];
 
   // Quick list of project categories for filter tabs
@@ -574,7 +592,7 @@ class PersonalData {
   // ("Music Player" / "Music Players", two portfolios, three IoT health
   // projects) and to repos already shown as featured projects above, which
   // buried the strong work. `View all on GitHub` covers the rest.
-  static const int totalPublicRepos = 60;
+  static const int totalPublicRepos = 66;
 
   final List<Map<String, String>> githubRepos = const [
     // ── Client & production apps ──
@@ -600,13 +618,25 @@ class PersonalData {
       "name": "Mapd",
       "title": "Map'd",
       "lang": "Dart",
-      "desc": "Smart travel companion with AI route planning and offline maps."
+      "desc": "Travel social app built around an interactive world map."
     },
     {
-      "name": "Trade-Logistics",
-      "title": "Trade Logistics",
+      "name": "Digital-Khata",
+      "title": "Digital Khata",
       "lang": "Dart",
-      "desc": "End-to-end trade logistics and shipment tracking platform."
+      "desc": "A due ledger for grocery shops that works like the paper one."
+    },
+    {
+      "name": "Inventory-POS-System---Nexora",
+      "title": "Nexora POS",
+      "lang": "Dart",
+      "desc": "Inventory and point-of-sale system."
+    },
+    {
+      "name": "DakBox---Agentic-Bot",
+      "title": "DakBox",
+      "lang": "Python",
+      "desc": "An agentic bot written in Python."
     },
     {
       "name": "MSI-Medicine-Management",
