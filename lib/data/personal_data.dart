@@ -450,6 +450,13 @@ class PersonalData {
       "date": "2026",
     },
     {
+      "name": "BUBU",
+      "desc":
+          "An offline-first puzzle and learning game for children aged 3 to 7, in English and Bangla.",
+      "image": "assets/projects/bubu.jpg",
+      "category": "Games",
+    },
+    {
       "name": "re:",
       "desc": "Social interactivity through real-time communication.",
       "image": "assets/projects/re.png",
@@ -568,11 +575,6 @@ class PersonalData {
       "github": "https://github.com/S4K1L/QUICK-BITES.git",
       "date": "07/2024",
       "featured": false,
-    },
-    {
-      "name": "BUBU",
-      "desc": "A game built with Flutter.",
-      "category": "Games",
     },
   ];
 
