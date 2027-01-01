@@ -141,13 +141,21 @@ class PersonalData {
     "Problem solving",
   ];
 
-  /// Four service tiles (title, text, chips, tone 1-6).
+  /// Four service tiles (title, text, detail points, chips, tone 1-6, and a
+  /// screenshot from a featured project with its name).
   final List<Map<String, dynamic>> serviceTiles = const [
     {
       "title": "Mobile apps",
       "text":
           "Production-ready Flutter apps for Android & iOS with pixel-perfect UI.",
       "items": ["Android + iOS", "POS & ERP", "Store releases"],
+      "image": "assets/projects/mapd.png",
+      "source": "Map'd",
+      "points": [
+        "One Flutter codebase for both stores",
+        "Clean architecture with scalable state",
+        "Release to App Store and Google Play",
+      ],
       "tone": 2,
     },
     {
@@ -155,6 +163,13 @@ class PersonalData {
       "text":
           "REST & GraphQL integration with Firebase, Supabase, Django and Node.",
       "items": ["REST", "Realtime", "Secure auth"],
+      "image": "assets/projects/re.png",
+      "source": "re:",
+      "points": [
+        "Real-time chat and live reactions",
+        "Push notifications and third-party SDKs",
+        "Authentication, caching and sync",
+      ],
       "tone": 1,
     },
     {
@@ -162,12 +177,26 @@ class PersonalData {
       "text":
           "GPT, vision APIs and smart recommendations that make an app feel intelligent.",
       "items": ["GPT-4o", "Vision + NLP", "Smart UX"],
+      "image": "assets/projects/theClue.png",
+      "source": "The Clue",
+      "points": [
+        "In-app chatbot with live answers",
+        "Recommendations shaped to each user",
+        "Premium access with subscriptions",
+      ],
       "tone": 4,
     },
     {
       "title": "UI & motion",
       "text": "Figma-to-Flutter with custom animations and micro-interactions.",
       "items": ["Figma ➜ Flutter", "Motion", "Delight"],
+      "image": "assets/projects/chakra.png",
+      "source": "Chakra Quiz",
+      "points": [
+        "Figma designs rebuilt pixel for pixel",
+        "Custom transitions and micro-interactions",
+        "Layouts that adapt to every screen",
+      ],
       "tone": 3,
     },
   ];
